@@ -11,6 +11,7 @@ Import them with `"extends": "@repo/shared-configs/typescript/<name>"`.
 - `react_base` and `angular_base`: `browser_base` plus framework settings.
 - `node_base`: TypeScript that runs on Node, such as `vite.config.ts` and scripts. Adds Node types and `noEmit`.
 - `vitest_base`: `node_base` plus Vitest types and the usual test and Vite config globs.
+- `react_vitest_base`: `vitest_base` plus what React code needs (the DOM libs, JSX, bundler-style imports), for tests that compile components.
 
 Conventions:
 

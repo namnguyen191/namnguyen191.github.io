@@ -5,7 +5,7 @@ storybook-static
 .vitest
 
 # Reference pictures are committed only for `darwin` and CI (gh-action-*). Other environments draw
-# their own on first run, which are not shared (see SCREENSHOT_ENV in vite.config.ts).
+# their own on first run, which are not shared (`CI_ENV` in vite.config.ts).
 __screenshots__/*
 !__screenshots__/darwin/
 !__screenshots__/gh-action-*/

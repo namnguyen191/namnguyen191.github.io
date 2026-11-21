@@ -1,0 +1,103 @@
+# Publishes apps/main-site to GitHub Pages once CI has passed on `main`
+# (decisions/0003-ci-workflows.md).
+name: Deploy main-site
+
+on:
+  # When a run of CI on `main` finishes.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-main-site
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Only after CI passed on a merge to `main`, or from a manual trigger
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-24.04
+    outputs:
+      changed: ${{ steps.changed.outputs.changed }}
+
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v6
+        with:
+          # The current commit or latest commit on main
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          # That commit and the one before it, to compare with.
+          fetch-depth: 2
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Use Node.js 24.x
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24.x
+          cache: 'pnpm'
+
+      - name: Install
+        run: pnpm i --frozen-lockfile
+
+      # A run from the button always deploys.
+      - name: Check whether main-site changed
+        id: changed
+        # `bash` rather than the default shell: it sets `pipefail`, so a failing `turbo ls` fails the
+        # step instead of quietly skipping the deploy.
+        shell: bash
+        env:
+          # Pull requests are merged by squashing, so each merge is one commit, and the commit
+          # before it is `main` as it was before the merge.
+          TURBO_SCM_BASE: HEAD^
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            changed=true
+          else
+            changed=$(pnpm turbo ls --affected --filter=main-site --output=json | jq '.packages.count > 0')
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
+      # CI's run on `main` has just saved its cache, so the build below replays from it.
+      - name: Restore Turbo's cache
+        if: steps.changed.outputs.changed == 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: turbo-${{ runner.os }}-
+
+      - name: Build
+        if: steps.changed.outputs.changed == 'true'
+        run: pnpm turbo run build --filter=main-site
+
+      - name: Upload the site
+        if: steps.changed.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/main-site/dist
+
+  # A job of its own, so that "Re-run failed jobs" retries only the deploy, with the build above.
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

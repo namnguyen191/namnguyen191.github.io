@@ -1,0 +1,128 @@
+# The checks every pull request must pass, run again in full after each merge to `main`. Generic
+# to the whole repository: a package that needs more from CI says so itself, with a `ci:prepare`
+# task and `ci` settings in its package.json.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# On a pull request, a new push cancels the run for the previous one. On `main`, a run is never
+# cancelled: a newer merge's run waits for it.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Its name is the check the ruleset on `main` requires.
+  checks:
+    # A fixed version, not ubuntu-latest: what a package draws, such as reference pictures, depends
+    # on the image, so a new image is a new environment.
+    runs-on: ubuntu-24.04
+    env:
+      # The environment's name, for packages that keep something per environment. Changes with
+      # `runs-on`.
+      CI_ENV: gh-action-ubuntu-24.04
+      # A pull request checks what it affects. `main` checks everything.
+      AFFECTED: ${{ github.event_name == 'pull_request' && '--affected' || '' }}
+      # A pull request's checkout has no `main` branch, and without a base Turbo treats every
+      # package as affected. This is the commit the pull request is compared with.
+      TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
+
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v6
+        with:
+          # Every commit, so that TURBO_SCM_BASE is there; file contents only when needed.
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Use Node.js 24.x
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24.x
+          cache: 'pnpm'
+
+      - name: Install
+        id: install
+        run: pnpm i --frozen-lockfile
+
+      - name: Restore Turbo's cache
+        uses: actions/cache/restore@v6
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: turbo-${{ runner.os }}-
+
+      # One package at a time: two installs of system packages at once would block each other.
+      - name: Prepare
+        run: pnpm turbo run ci:prepare ${{ env.AFFECTED }} --concurrency=1
+
+      # Every check runs even after an earlier one failed, so one run reports every problem.
+      - name: Format
+        if: &after-install ${{ !cancelled() && steps.install.conclusion == 'success' }}
+        run: pnpm format:check
+
+      - name: Build
+        if: *after-install
+        run: pnpm turbo run build ${{ env.AFFECTED }}
+
+      - name: Lint
+        if: *after-install
+        run: pnpm turbo run lint ${{ env.AFFECTED }}
+
+      - name: Types
+        if: *after-install
+        run: pnpm turbo run check-types ${{ env.AFFECTED }}
+
+      - name: Test
+        if: *after-install
+        run: pnpm turbo run test ${{ env.AFFECTED }}
+
+      # A package lists what it hands back after a failure in `ci.artifacts` in its package.json:
+      # paths relative to the package, globs allowed. This puts each package's folder in front, so
+      # the upload gets paths from the repository root, one per line.
+      - name: Find what packages hand back
+        id: artifacts
+        if: failure() && steps.install.conclusion == 'success'
+        shell: bash
+        run: |
+          {
+            echo 'paths<<EOF'
+            pnpm turbo ls ${{ env.AFFECTED }} --output=json |
+              jq -r '.packages.items[].path' |
+              while read -r dir; do
+                jq -r --arg dir "$dir" '.ci.artifacts[]? | "\($dir)/\(.)"' "$dir/package.json"
+              done
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Upload what packages hand back
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-artifacts
+          # .artifact-root ensure that the full path is not lost when only a single app/lib has something to upload
+          path: |
+            ${{ steps.artifacts.outputs.paths }}
+            .artifact-root
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+
+      # Saved after a failure too: Turbo never caches a failed task, so what passed is reused. A run
+      # on `main` saves the cache that new pull requests, and the deploy, start from.
+      - name: Save Turbo's cache
+        if: *after-install
+        uses: actions/cache/save@v6
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}

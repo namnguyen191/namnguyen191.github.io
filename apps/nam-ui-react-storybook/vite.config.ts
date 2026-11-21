@@ -15,10 +15,9 @@ const dirname =
   typeof currentDir !== 'undefined' ? currentDir : path.dirname(fileURLToPath(import.meta.url));
 
 // The environment a picture is drawn in decides its pixels, so each environment has its own set of
-// reference pictures. CI names its own (SCREENSHOT_ENV in .github/workflows/deploy.yml); anywhere
-// else it is the operating system. `darwin` is the set a person reviews; CI's set is only ever
-// redrawn to match it.
-const SCREENSHOT_ENV = process.env.SCREENSHOT_ENV ?? process.platform;
+// reference pictures. CI names its own (`CI_ENV` in .github/workflows/ci.yml); anywhere else it is
+// the operating system. `darwin` is the set a person reviews; CI's is only redrawn to match it.
+const screenshotEnvironment = process.env.CI_ENV ?? process.platform;
 
 // Stories run as tests in two projects. `storybook` is the full run: every story and every test
 // attached to one, in the light theme. `storybook-dark` renders each story once more in the dark
@@ -64,7 +63,7 @@ const storybookProject = (
             path.join(
               root,
               '__screenshots__',
-              SCREENSHOT_ENV,
+              screenshotEnvironment,
               testFileDirectory,
               testFileName,
               `${arg}-${browserName}${ext}`

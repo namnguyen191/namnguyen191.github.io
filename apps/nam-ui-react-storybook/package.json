@@ -9,7 +9,8 @@
     "lint": "oxlint --type-aware --max-warnings 0",
     "check-types": "tsc -b --noEmit",
     "test": "vitest run --coverage",
-    "test:update": "vitest run --update"
+    "test:update": "vitest run --update",
+    "ci:prepare": "playwright install --with-deps --only-shell chromium"
   },
   "dependencies": {
     "@nam-ui/core": "workspace:*",
@@ -37,5 +38,11 @@
     "typescript": "~7.0.2",
     "vite": "catalog:vite-latest",
     "vitest": "catalog:vite-latest"
+  },
+  "ci": {
+    "artifacts": [
+      ".vitest/attachments",
+      "__screenshots__/gh-action-*"
+    ]
   }
 }

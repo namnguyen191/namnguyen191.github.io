@@ -79,3 +79,8 @@ other (`:hover:not(:active)`) instead of relying on which one is written last.
 
 Components are styled with plain classes (`.nam-button`, `.nam-button--primary`, `.nam-button--md`).
 The class names are part of the public API.
+
+## Testing
+
+The components' tests run in [`apps/nam-ui-react-storybook`](../../../apps/nam-ui-react-storybook).
+How to test a component, and what a new one needs: [`TESTING.md`](./TESTING.md).
