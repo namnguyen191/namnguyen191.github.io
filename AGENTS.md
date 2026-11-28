@@ -6,11 +6,11 @@ A pnpm and Turborepo monorepo.
 
 Nam UI, the design system:
 
-| Path                          | What it is                                          |
-| ----------------------------- | --------------------------------------------------- |
-| `packages/nam-ui/core`        | `@nam-ui/core`: design tokens, CSS and Sass helpers |
-| `packages/nam-ui/react`       | `@nam-ui/react`: React components                   |
-| `apps/nam-ui-react-storybook` | The documentation and the tests of `@nam-ui/react`  |
+| Path                         | What it is                                         |
+| ---------------------------- | -------------------------------------------------- |
+| `packages/namui/core`        | `@namui/core`: design tokens, CSS and Sass helpers |
+| `packages/namui/react`       | `@namui/react`: React components                   |
+| `apps/namui-react-storybook` | The documentation and the tests of `@namui/react`  |
 
 Everything else:
 

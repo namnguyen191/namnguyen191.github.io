@@ -1,0 +1,230 @@
+{
+  "font-family": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": "{font-family.quicksand}"
+    }
+  },
+  "text-style": {
+    "$description": "A named job (title, body, label) with its font size, line height, weight and letter-spacing fixed together. Apply one with namui.text-style('title-lg').",
+    "display": {
+      "$description": "Hero text, one or two lines.",
+      "font-size": {
+        "$value": "{font-size.3xl}",
+        "$type": "dimension"
+      },
+      "line-height": {
+        "$value": "{line-height.snug}",
+        "$type": "number"
+      },
+      "font-weight": {
+        "$value": "{font-weight.bold}",
+        "$type": "fontWeight"
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.tight}",
+        "$type": "dimension"
+      }
+    },
+    "title": {
+      "lg": {
+        "$description": "Page title.",
+        "font-size": {
+          "$value": "{font-size.2xl}",
+          "$type": "dimension"
+        },
+        "line-height": {
+          "$value": "{line-height.normal}",
+          "$type": "number"
+        },
+        "font-weight": {
+          "$value": "{font-weight.semibold}",
+          "$type": "fontWeight"
+        },
+        "letter-spacing": {
+          "$value": "{letter-spacing.tight}",
+          "$type": "dimension"
+        }
+      },
+      "md": {
+        "$description": "Section title.",
+        "font-size": {
+          "$value": "{font-size.xl}",
+          "$type": "dimension"
+        },
+        "line-height": {
+          "$value": "{line-height.normal}",
+          "$type": "number"
+        },
+        "font-weight": {
+          "$value": "{font-weight.semibold}",
+          "$type": "fontWeight"
+        },
+        "letter-spacing": {
+          "$value": "{letter-spacing.normal}",
+          "$type": "dimension"
+        }
+      },
+      "sm": {
+        "$description": "Card, dialog and panel title.",
+        "font-size": {
+          "$value": "{font-size.lg}",
+          "$type": "dimension"
+        },
+        "line-height": {
+          "$value": "{line-height.normal}",
+          "$type": "number"
+        },
+        "font-weight": {
+          "$value": "{font-weight.semibold}",
+          "$type": "fontWeight"
+        },
+        "letter-spacing": {
+          "$value": "{letter-spacing.normal}",
+          "$type": "dimension"
+        }
+      }
+    },
+    "body": {
+      "md": {
+        "$description": "Reading text.",
+        "font-size": {
+          "$value": "{font-size.md}",
+          "$type": "dimension"
+        },
+        "line-height": {
+          "$value": "{line-height.relaxed}",
+          "$type": "number"
+        },
+        "font-weight": {
+          "$value": "{font-weight.regular}",
+          "$type": "fontWeight"
+        },
+        "letter-spacing": {
+          "$value": "{letter-spacing.normal}",
+          "$type": "dimension"
+        }
+      },
+      "sm": {
+        "$description": "Dense reading text.",
+        "font-size": {
+          "$value": "{font-size.sm}",
+          "$type": "dimension"
+        },
+        "line-height": {
+          "$value": "{line-height.relaxed}",
+          "$type": "number"
+        },
+        "font-weight": {
+          "$value": "{font-weight.regular}",
+          "$type": "fontWeight"
+        },
+        "letter-spacing": {
+          "$value": "{letter-spacing.normal}",
+          "$type": "dimension"
+        }
+      }
+    },
+    "label": {
+      "lg": {
+        "$description": "Label of a large control. One line; Quicksand's own line height, so no glyph is cut off.",
+        "font-size": {
+          "$value": "{font-size.md}",
+          "$type": "dimension"
+        },
+        "line-height": {
+          "$value": "{line-height.snug}",
+          "$type": "number"
+        },
+        "font-weight": {
+          "$value": "{font-weight.semibold}",
+          "$type": "fontWeight"
+        },
+        "letter-spacing": {
+          "$value": "{letter-spacing.normal}",
+          "$type": "dimension"
+        }
+      },
+      "md": {
+        "$description": "Label of a medium control.",
+        "font-size": {
+          "$value": "{font-size.sm}",
+          "$type": "dimension"
+        },
+        "line-height": {
+          "$value": "{line-height.snug}",
+          "$type": "number"
+        },
+        "font-weight": {
+          "$value": "{font-weight.semibold}",
+          "$type": "fontWeight"
+        },
+        "letter-spacing": {
+          "$value": "{letter-spacing.normal}",
+          "$type": "dimension"
+        }
+      },
+      "sm": {
+        "$description": "Label of a small control.",
+        "font-size": {
+          "$value": "{font-size.xs}",
+          "$type": "dimension"
+        },
+        "line-height": {
+          "$value": "{line-height.snug}",
+          "$type": "number"
+        },
+        "font-weight": {
+          "$value": "{font-weight.semibold}",
+          "$type": "fontWeight"
+        },
+        "letter-spacing": {
+          "$value": "{letter-spacing.normal}",
+          "$type": "dimension"
+        }
+      }
+    },
+    "caption": {
+      "$description": "Helper text and metadata.",
+      "font-size": {
+        "$value": "{font-size.xs}",
+        "$type": "dimension"
+      },
+      "line-height": {
+        "$value": "{line-height.relaxed}",
+        "$type": "number"
+      },
+      "font-weight": {
+        "$value": "{font-weight.regular}",
+        "$type": "fontWeight"
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.normal}",
+        "$type": "dimension"
+      }
+    },
+    "overline": {
+      "$description": "Short all-caps tag above content. Needs the namui.tracked-label mixin for its trailing space.",
+      "font-size": {
+        "$value": "{font-size.2xs}",
+        "$type": "dimension"
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number"
+      },
+      "font-weight": {
+        "$value": "{font-weight.bold}",
+        "$type": "fontWeight"
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.extra-wide}",
+        "$type": "dimension"
+      },
+      "text-transform": {
+        "$value": "uppercase",
+        "$type": "string"
+      }
+    }
+  }
+}

@@ -617,14 +617,14 @@ importers:
         specifier: catalog:typescript-latest
         version: '@typescript/typescript6@6.0.2'
 
-  apps/nam-ui-react-storybook:
+  apps/namui-react-storybook:
     dependencies:
-      '@nam-ui/core':
+      '@namui/core':
         specifier: workspace:*
-        version: link:../../packages/nam-ui/core
-      '@nam-ui/react':
+        version: link:../../packages/namui/core
+      '@namui/react':
         specifier: workspace:*
-        version: link:../../packages/nam-ui/react
+        version: link:../../packages/namui/react
       react:
         specifier: catalog:react-latest
         version: 19.3.1
@@ -828,7 +828,7 @@ importers:
         specifier: catalog:vite-latest
         version: 5.1.0(@types/node@26.6.6)(@vitest/browser-playwright@5.1.0)(@vitest/coverage-v8@5.1.0)(@vitest/ui@5.1.0)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.0)(sass-embedded@1.107.1)(sass@1.107.1)(terser@5.51.2)(yaml@2.9.1))
 
-  packages/nam-ui/core:
+  packages/namui/core:
     devDependencies:
       '@repo/shared-configs':
         specifier: workspace:*
@@ -873,12 +873,12 @@ importers:
         specifier: catalog:vite-latest
         version: 5.1.0(@types/node@26.6.6)(@vitest/browser-playwright@5.1.0)(@vitest/coverage-v8@5.1.0)(@vitest/ui@5.1.0)(vite@8.3.6(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.0)(sass-embedded@1.107.1)(sass@1.107.1)(terser@5.51.2)(yaml@2.9.1))
 
-  packages/nam-ui/react:
+  packages/namui/react:
     devDependencies:
       '@arethetypeswrong/cli':
         specifier: 'catalog:'
         version: 0.18.5
-      '@nam-ui/core':
+      '@namui/core':
         specifier: workspace:*
         version: link:../core
       '@repo/shared-configs':

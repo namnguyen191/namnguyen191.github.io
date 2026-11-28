@@ -1,0 +1,10 @@
+@use 'layer-order' as order;
+
+// Wraps every rule of a component stylesheet.
+@mixin component-layer {
+  @include order.layer-order;
+
+  @layer namui.components {
+    @content;
+  }
+}

@@ -1,0 +1,14 @@
+body {
+  font-family: var(--namui-font-family-sans);
+  background: var(--namui-surface-page);
+  color: var(--namui-text-body);
+}
+
+/* Docs pages sit on Storybook's own background; use the page surface like the stories do. */
+.sbdocs.sbdocs-wrapper:has(.with-theme) {
+  background: var(--namui-surface-page) !important;
+  & * {
+    font-family: var(--namui-font-family-sans) !important;
+    color: var(--namui-text-body) !important;
+  }
+}

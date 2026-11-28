@@ -1,0 +1,32 @@
+{
+  "letter-spacing": {
+    "$type": "dimension",
+    "$description": "Named by word, not by value: typography values are ratios and decimals, and only semantic tokens read them.",
+    "tight": {
+      "$value": {
+        "value": -0.025,
+        "unit": "em"
+      },
+      "$description": "Display and large headings only. At small sizes it removes too much of the gap between letters."
+    },
+    "normal": {
+      "$value": {
+        "value": 0,
+        "unit": "em"
+      }
+    },
+    "wide": {
+      "$value": {
+        "value": 0.05,
+        "unit": "em"
+      }
+    },
+    "extra-wide": {
+      "$value": {
+        "value": 0.1,
+        "unit": "em"
+      },
+      "$description": "All-caps labels. Use with the namui.tracked-label mixin."
+    }
+  }
+}
