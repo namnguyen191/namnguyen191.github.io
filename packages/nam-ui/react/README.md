@@ -65,22 +65,31 @@ imports from both loads each component twice, and components that share state wi
 example through React context) stop working across the two copies. Importing a stylesheet together
 with `@nam-ui/react` loads that CSS twice.
 
-## Writing component styles
+## Overriding styles
 
-A component's stylesheet never relies on being loaded before or after another component's. When a
-component adjusts the styles of a component it is built from, it uses a more specific selector
-(for example `.nam-alert .nam-button`), so the result is the same whatever order the stylesheets
-load in.
+Component styles are in the `nam-ui.components`
+[cascade layer](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer). Declare the layer order in
+CSS that loads before any nam-ui stylesheet:
 
-The same goes inside one stylesheet. Rules for states that can be true together exclude each
-other (`:hover:not(:active)`) instead of relying on which one is written last.
+```css
+@layer nam-ui-reset, app, nam-ui;
+```
+
+- Put rules for plain elements, such as `button { ... }`, in `@layer app`, so they don't restyle the
+  components.
+- Rules that target only your app's own classes can stay outside any layer. They beat nam-ui's.
+
+To change a component on purpose, target its class in `@layer nam-ui` itself, not in a sublayer:
+
+```css
+@layer nam-ui {
+  .nam-button--primary {
+    border-radius: 0;
+  }
+}
+```
 
 ## Class names
 
 Components are styled with plain classes (`.nam-button`, `.nam-button--primary`, `.nam-button--md`).
 The class names are part of the public API.
-
-## Testing
-
-The components' tests run in [`apps/nam-ui-react-storybook`](../../../apps/nam-ui-react-storybook).
-How to test a component, and what a new one needs: [`TESTING.md`](./TESTING.md).

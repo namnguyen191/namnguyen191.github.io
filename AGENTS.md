@@ -21,6 +21,8 @@ Everything else:
 | `angular-workspace`          | Angular apps and libraries                     |
 | Other `apps/*`, `packages/*` | Smaller apps and helpers                       |
 
+Before changing an app or package, read its `CONTRIBUTING.md`, if it has one.
+
 Work is done when formatting, lint, types and tests pass for every package it affects.
 
 ## Rules
@@ -28,8 +30,12 @@ Work is done when formatting, lint, types and tests pass for every package it af
 - **Lint rules stay on.** Fix the code instead of disabling a rule. If a rule really doesn't fit a
   case, say why and ask before disabling it.
 - **Small files**, each with one job.
-- **Comments say why, not what**, and a convention is explained once (in a `TESTING.md` or a
-  README), not in a header repeated in every file that follows it.
+- **Comments say why, not what**, and a convention is explained once (in a `CONTRIBUTING.md`,
+  `TESTING.md` or README), not in a header repeated in every file that follows it.
+- **Documentation is concise and to the point**: token descriptions, comments, READMEs. One short
+  sentence where one is enough: what to use it for or avoid, and a reason only when it isn't
+  obvious. No process notes ("decided in step 3"), and no links to files that won't stay (process
+  notes, TODO lists).
 - **A rule that's easy to get wrong is checked**, by a lint rule, a type or a test, rather than
   written down.
 - **Flaky tests** are fixed, never retried or loosened.

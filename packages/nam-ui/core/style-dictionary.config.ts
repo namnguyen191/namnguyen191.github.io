@@ -108,7 +108,7 @@ const cssModule: FormatFn = (args) => {
 };
 
 // SCSS and the main JS export point at the CSS custom properties instead of holding values, so they
-// follow the theme the way CSS does (step 11). The page must load @nam-ui/core/css.
+// follow the theme the way CSS does. The page must load @nam-ui/core/css.
 //   $text-body: var(--nam-text-body);
 const scssModule: FormatFn = async ({ dictionary, file, options }) => {
   const lines = dictionary.allTokens.map(

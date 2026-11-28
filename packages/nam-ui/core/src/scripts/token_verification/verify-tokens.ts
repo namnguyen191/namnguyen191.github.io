@@ -6,7 +6,7 @@ import type { Action, Dictionary, TransformedToken } from 'style-dictionary/type
 import type { WCAGThreshold } from '../shared/color-helpers.ts';
 import { type DtcgColor, isDtcgColor, minContrastRatio, truncate } from '../shared/dtcg-color.ts';
 
-// A Style Dictionary action that checks the semantic colour tokens (step 10): every token's shape,
+// A Style Dictionary action that checks the semantic colour tokens: every token's shape,
 // and every contrast pairing it declares, in both themes. `$value` is the light theme;
 // `$extensions["nam-ui"].dark` is the dark one. Style Dictionary has already read the files and
 // resolved every reference (failing on any that don't exist); this adds only nam-ui's own rules.

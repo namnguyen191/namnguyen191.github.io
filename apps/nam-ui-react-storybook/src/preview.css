@@ -1,4 +1,5 @@
 body {
+  font-family: var(--nam-font-family-sans);
   background: var(--nam-surface-page);
   color: var(--nam-text-body);
 }

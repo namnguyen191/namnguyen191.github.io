@@ -2,6 +2,8 @@ import { Button, type ButtonSize } from '@nam-ui/react/Button';
 import { expect, fn } from 'storybook/test';
 
 // oxlint-disable-next-line import/no-relative-parent-imports
+import { expectFixedHeight } from '../../common';
+// oxlint-disable-next-line import/no-relative-parent-imports
 import preview from '../../preview';
 
 const DEFAULT_LABEL = 'Button';
@@ -134,6 +136,12 @@ Sizes.test('gives each size its class', async ({ canvas }) => {
   await expect(canvas.getByRole('button', { name: SIZE_LABELS.sm })).toHaveClass('nam-button--sm');
   await expect(canvas.getByRole('button', { name: SIZE_LABELS.md })).toHaveClass('nam-button--md');
   await expect(canvas.getByRole('button', { name: SIZE_LABELS.lg })).toHaveClass('nam-button--lg');
+});
+
+Sizes.test('is exactly as tall as its size asks, on the 4px grid', async ({ canvas }) => {
+  await expectFixedHeight(canvas.getByRole('button', { name: SIZE_LABELS.sm }));
+  await expectFixedHeight(canvas.getByRole('button', { name: SIZE_LABELS.md }));
+  await expectFixedHeight(canvas.getByRole('button', { name: SIZE_LABELS.lg }));
 });
 
 Disabled.test('is disabled', async ({ canvas }) => {

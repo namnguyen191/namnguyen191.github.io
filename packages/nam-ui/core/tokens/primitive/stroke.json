@@ -1,0 +1,18 @@
+{
+  "stroke": {
+    "$description": "Line thickness (border, focus ring) and the gap between a ring and its element. In px, not rem: a line need not scale with the text, and fractional widths get snapped.",
+    "$type": "dimension",
+    "1": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    }
+  }
+}

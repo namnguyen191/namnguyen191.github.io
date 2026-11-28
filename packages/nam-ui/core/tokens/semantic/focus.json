@@ -1,0 +1,16 @@
+{
+  "focus": {
+    "$description": "Keyboard focus ring, the same on every focusable component. Colour: border.focus.",
+    "$type": "dimension",
+    "ring": {
+      "width": {
+        "$value": "{stroke.2}",
+        "$description": "Ring thickness. 2px is the least WCAG 2.2 (2.4.13) asks for."
+      },
+      "offset": {
+        "$value": "{stroke.2}",
+        "$description": "Gap between the element and the ring."
+      }
+    }
+  }
+}

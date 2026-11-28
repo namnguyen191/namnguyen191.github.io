@@ -1,0 +1,6 @@
+// A layer's rank is set the first time its name is read, and stylesheets load in any order, so each
+// one declares the whole order before using a layer. Lowest first. The reset is outside `nam-ui` so
+// that an app can rank its own layer between the two.
+@mixin layer-order {
+  @layer nam-ui-reset, nam-ui.variables, nam-ui.fonts, nam-ui.base, nam-ui.components;
+}

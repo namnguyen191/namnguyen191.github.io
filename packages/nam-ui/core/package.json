@@ -21,6 +21,11 @@
       "types": "./dist/types/css.d.ts",
       "default": "./dist/generated/css/index.css"
     },
+    "./css/reset": {
+      "types": "./dist/types/css.d.ts",
+      "default": "./dist/reset/reset.css"
+    },
+    "./css/reset/*": "./dist/reset/*",
     "./css/*": {
       "types": "./dist/types/css.d.ts",
       "default": "./dist/generated/css/*.css"

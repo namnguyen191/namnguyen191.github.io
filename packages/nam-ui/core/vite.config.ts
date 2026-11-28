@@ -1,5 +1,6 @@
-import { cpSync, globSync, statSync } from 'node:fs';
+import { cpSync, globSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 
+import { compile } from 'sass';
 import { defineConfig as defineViteConfig, mergeConfig, type Plugin } from 'vite';
 import dts from 'vite-plugin-dts';
 import { defineConfig as defineVitestConfig } from 'vitest/config';
@@ -19,6 +20,16 @@ const copyStyles = (): Plugin => ({
   },
 });
 
+// Apps import the reset as plain CSS, so unlike the other SCSS files it is compiled here.
+const compileReset = (): Plugin => ({
+  name: 'nam-ui:compile-reset',
+  apply: 'build',
+  writeBundle(): void {
+    mkdirSync('dist/reset', { recursive: true });
+    writeFileSync('dist/reset/reset.css', compile('src/reset/reset.scss').css);
+  },
+});
+
 const viteConfig = defineViteConfig({
   plugins: [
     dts({
@@ -33,6 +44,7 @@ const viteConfig = defineViteConfig({
       },
     }),
     copyStyles(),
+    compileReset(),
   ],
   build: {
     lib: {
