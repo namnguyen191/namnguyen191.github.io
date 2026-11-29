@@ -1,0 +1,57 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Theming" />
+
+{/* Gives this page NAMUI's colours: see preview.css. */}
+
+<div className="with-theme" />
+
+# Theming
+
+NAMUI has a light and a dark theme. By default, a page follows the operating system.
+
+## Force a theme
+
+Put `data-namui-theme="light"` or `"dark"` on `<html>`:
+
+```html
+<html data-namui-theme="dark">
+  …
+</html>
+```
+
+## Theme part of a page
+
+Put the attribute on any element, for example a dark card inside a light page:
+
+```html
+<aside data-namui-theme="dark">…</aside>
+```
+
+The element gets that theme's text colour and page background, and what is inside follows.
+Components keep their own colours, in that theme.
+
+Setting only `color-scheme` on an element isn't enough: the text inside keeps the colour it inherits
+from the page.
+
+## How it works
+
+Every semantic colour carries both themes:
+
+```css
+--namui-text-body: light-dark(var(--namui-color-neutral-800), var(--namui-color-neutral-200));
+```
+
+The browser picks one by the
+[`color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme) of the element using
+it.
+
+## Requirements
+
+- NAMUI's base styles, which are part of `@namui/core/css`.
+- In a production build, a CSS target of browsers that support `light-dark()`: see "Setup" in the
+  `@namui/core` README. Without it, a themed part of a page keeps the page's colours.
+
+## Theme switchers
+
+A toggle, remembering the choice or a theme provider belongs to your app or a component library.

@@ -1,9 +1,10 @@
 # namui-react-storybook
 
-The documentation and the test bench of [`@namui/react`](../../packages/namui/react). Every
-component has a stories file here: Storybook shows the stories as the components' documentation,
-and the same stories, with the tests attached to them, are `@namui/react`'s tests. How to test a
-component, and what a new one needs: [`TESTING.md`](../../packages/namui/react/TESTING.md).
+NAMUI's documentation, and the test bench of [`@namui/react`](../../packages/namui/react). Pages in
+`src/stories/foundations/` document what the components build on. Every component has a stories
+file here: Storybook shows the stories as the components' documentation, and the same stories, with
+the tests attached to them, are `@namui/react`'s tests. How to test a component, and what a new one
+needs: [`TESTING.md`](../../packages/namui/react/TESTING.md).
 
 Built with [Vite](https://vite.dev) via `@storybook/react-vite`.
 

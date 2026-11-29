@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Accessibility" />
+
+{/* Gives this page NAMUI's colours: see preview.css. */}
+
+<div className="with-theme" />
+
+# Accessibility
+
+Every semantic colour pairing in NAMUI meets [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA.
+
+## Colour contrast
+
+- **Normal text** on its background: 4.5:1 (criterion 1.4.3).
+- **Large text** (at least 24px, or 18.66px bold): 3:1 (criterion 1.4.3). NAMUI's text colours are
+  still held to 4.5:1, so they work at any size.
+- **UI that identifies a control or its state**, such as the border of an input without a fill, a
+  meaningful icon or a focus indicator: 3:1 (criterion 1.4.11).
+- **Body text** (`text.body`) aims higher, at 7:1 (level AAA).
+- **No rounding up:** 4.49:1 fails.
+
+Decorative colours, logos and disabled controls are exempt. A disabled state must still look less
+prominent than the enabled one.
+
+## What is checked
+
+Each semantic colour for text, icons or borders declares the surfaces and fills it can sit on, unless
+it is exempt. The token build checks those pairings in both themes, and fails if one doesn't pass. A
+colour placed on any other background isn't checked.
+
+## Scope
+
+This standard covers the colour tokens. Other accessibility work, such as keyboard support,
+screen-reader semantics and focus management, belongs to the component packages.

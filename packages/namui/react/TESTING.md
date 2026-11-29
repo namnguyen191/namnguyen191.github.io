@@ -9,6 +9,10 @@
 - Every line of the component ran in a test (100% coverage).
 - No accessibility rule fails, in either theme.
 - A reference picture for every story, in both themes, on your machine and in CI.
+- For a control (a button, an input, a select): a test that each size is exactly its `min-height`
+  tall and on the 4px grid, using
+  [`expectFixedHeight`](../../../apps/namui-react-storybook/src/common.ts). Content that doesn't fit
+  grows a control by a fraction of a pixel, which is easy to miss.
 
 ## Guidelines:
 
@@ -17,7 +21,7 @@
    in a `test-only` story.
 2. **Behaviour tests** (`Story.test()`): what the user does and what happens. A click, Enter and
    Space, Tab reaching it or skipping it, disabled doing nothing.
-3. **The contract tests**: a `className` is added to namui's, other props reach the root element,
+3. **The contract tests**: a `className` is added to NAMUI's, other props reach the root element,
    `ref` gives the root element. Until a shared helper exists, follow the Button's.
 4. **Type tests** for the component's own props and decisions, in `<Name>.test-d.tsx`
    (below).

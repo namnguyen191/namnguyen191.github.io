@@ -5,6 +5,17 @@
     font-family: var(--namui-font-family-sans) !important;
     color: var(--namui-text-body) !important;
   }
+
+  /* Storybook draws code, and the button that copies it, light in both themes. */
+  & :is(code, .docblock-source) {
+    color-scheme: inherit !important;
+    background: var(--namui-surface-card) !important;
+    border-color: var(--namui-border-subtle) !important;
+  }
+
+  & :is(a, a *) {
+    color: var(--namui-text-link) !important;
+  }
 }
 
 /*

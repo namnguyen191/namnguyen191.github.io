@@ -1,0 +1,110 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Typography" />
+
+{/* Gives this page NAMUI's colours: see preview.css. */}
+
+<div className="with-theme" />
+
+# Typography
+
+Components set their text with a text style.
+
+## Text styles
+
+A text style fixes the font size, line height, weight and letter-spacing for one job. Styles are
+named by role and size, not by where they are used or by HTML heading level: a card title can be an
+`h2` and still use `title-sm`.
+
+Each style lists its font size, line height and weight. Letter-spacing is `normal` unless listed.
+
+- `display`: hero text. `3xl`, `snug`, `bold`, `tight` letter-spacing.
+- `title-lg`: page title. `2xl`, `normal`, `semibold`, `tight` letter-spacing.
+- `title-md`: section title. `xl`, `normal`, `semibold`.
+- `title-sm`: card, dialog and panel title. `lg`, `normal`, `semibold`.
+- `body-md`: reading text. `md`, `relaxed`, `regular`.
+- `body-sm`: dense reading text. `sm`, `relaxed`, `regular`.
+- `label-lg`: label of a large control. `md`, `snug`, `semibold`.
+- `label-md`: label of a medium control. `sm`, `snug`, `semibold`.
+- `label-sm`: label of a small control. `xs`, `snug`, `semibold`.
+- `caption`: helper text and metadata. `xs`, `relaxed`, `regular`.
+- `overline`: short all-caps tag. `2xs`, `normal`, `bold`, `extra-wide` letter-spacing, uppercase.
+
+## Apply a style
+
+With `@use '@namui/core/scss' as namui;`, write `@include namui.text-style('title-lg');`. It sets
+the four values (and `text-transform` for `overline`), not the font family. An unknown name fails the
+build. The values are tokens too, such as `--namui-text-style-title-lg-font-size`.
+
+## Rules
+
+- **Wrapping text** needs a line height of at least about 1.2, so `tight` is for single-line text
+  only. At about 1.14 to 1.18, stacked Vietnamese accents (Ế) touch the descenders of the line above.
+  [WCAG 1.4.8](https://www.w3.org/TR/WCAG22/#visual-presentation) (level AAA) asks for 1.5 in
+  paragraphs.
+- **Labels** use `snug`, Quicksand's own line height, so no glyph is cut off. A label must also fit
+  its control's height: see Spacing and shape.
+- **Weight** changes width (about 1.6% per 100), so keep a label's weight the same in every state, or
+  its neighbours shift.
+- **`light`** is for large text only. The contrast check doesn't measure weight.
+- **`2xs`** is for captions and fine print only, never important text.
+
+## Letter-spacing
+
+Letter-spacing is in `em`, so it scales with the font size: negative for large text, positive for
+small and all-caps text. When it isn't 0, browsers turn optional ligatures off.
+
+CSS also adds it after the last letter, which puts a label off-centre by half the spacing. To correct
+that, write `@include namui.tracked-label(namui.$text-style-overline-letter-spacing);`, passing the
+spacing you use:
+
+- Put it on the element that wraps only the text. On a container, it moves the container.
+- In a shrink-to-fit container, also add `white-space: nowrap`, or the last word wraps early.
+
+## Primitives
+
+Only semantic tokens read these. They are named by word because their values are ratios and decimals.
+
+- `font-size.*`, in `rem`: `2xs` 0.725, `xs` 0.825, `sm` 0.95, `md` 1.1 (the 17.6px base), `lg`
+  1.475, `xl` 1.95, `2xl` 2.6, `3xl` 3.475.
+- `line-height.*`, unitless: `tight` 1.15, `snug` 1.25, `normal` 1.3, `relaxed` 1.5, `loose` 1.7.
+- `font-weight.*`: `light` 300, `regular` 400, `medium` 500, `semibold` 600, `bold` 700.
+- `letter-spacing.*`, in `em`: `tight` -0.025, `normal` 0, `wide` 0.05, `extra-wide` 0.1.
+
+## Why these values
+
+- **Base size:** `md` is 17.6px, above the browser's usual 16px, because Quicksand's lowercase
+  letters are smaller than in many fonts.
+- **Size steps:** ×1.155 below the base, where small text needs finer steps, and ×4/3 above it,
+  rounded to 0.025rem.
+- **Line height:** `body` text uses 1.5. Titles (1.3) and `display` (1.25) are larger, so the same
+  ratio would leave too much space between their lines.
+- **Weight:** `regular` for reading, `semibold` for titles and labels, and `bold` for `display` and
+  `overline`.
+
+## Font
+
+NAMUI is designed around [Quicksand](https://fonts.google.com/specimen/Quicksand), a variable font
+with weights 300 to 700. `@namui/core` ships it, and the setup declares it with `@font-face`
+(`font-display: swap`). `@namui/core/fonts` loads that declaration on its own.
+
+Its soft, rounded shapes suit NAMUI's pastel colours, and it covers Vietnamese. It has two
+trade-offs, and NAMUI has no monospace font for those cases yet:
+
+- It has no tabular figures, so digits don't line up in columns.
+- A capital `I` and a lowercase `l` look almost the same.
+
+The base styles set the font on `<html>`, and the reset lets form controls such as `<button>` inherit
+it. If you load parts on their own:
+
+- Without the base styles, set `font-family: var(--namui-font-family-sans)` on `<html>`.
+- Without the reset, give form controls `font-family: inherit`.
+
+To host Quicksand your own way, such as from your own CDN or with another `font-display`, declare
+your own `@font-face` for `Quicksand` outside any layer. It replaces NAMUI's.
+
+To preload the file, reference
+`@namui/core/fonts/quicksand/Quicksand-VariableFont_wght.woff2`. How that becomes a URL depends on
+your bundler.
+
+The font's license (SIL OFL 1.1) is at `@namui/core/fonts/quicksand/OFL.txt`.

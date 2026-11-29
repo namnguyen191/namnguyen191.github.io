@@ -1,7 +1,21 @@
 # @namui/react
 
-namui's React components. They only work with the setup from `@namui/core` (the cascade layer order,
-reset, tokens, fonts and base styles), loaded once, **before all other CSS**:
+NAMUI's React components. Each component is documented in NAMUI's Storybook.
+
+> **Status:** pre-release (`0.0.0`, not published yet). Components may change before `1.0`.
+
+## Install
+
+```sh
+pnpm add @namui/react @namui/core
+```
+
+The components need React 19.
+
+## Setup
+
+The components only work with the setup from `@namui/core` (the cascade layer order, reset, tokens,
+fonts and base styles), loaded once, **before all other CSS**:
 
 ```ts
 import '@namui/core/css'; // first
@@ -58,7 +72,7 @@ import '@namui/react/styles/Button.css';
 import { Button } from '@namui/react/unstyled';
 ```
 
-The app imports the stylesheet of each component it uses, and of every namui component that
+The app imports the stylesheet of each component it uses, and of every NAMUI component that
 component is built from, in any order.
 
 ### Do not mix the two entries
@@ -82,9 +96,9 @@ purpose, target its class in `@layer namui` itself, not in a sublayer:
 }
 ```
 
-CSS outside any layer beats namui's too. That suits rules for your app's own classes, but a rule for
+CSS outside any layer beats NAMUI's too. That suits rules for your app's own classes, but a rule for
 a plain element, such as `button { ... }`, also restyles the components. To keep such rules below
-namui, put them in a layer of your own. "Setup" in the `@namui/core` README has the full order and
+NAMUI, put them in a layer of your own. "Setup" in the `@namui/core` README has the full order and
 how to declare yours.
 
 ## Class names
