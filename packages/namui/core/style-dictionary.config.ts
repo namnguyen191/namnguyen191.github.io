@@ -11,6 +11,8 @@ import { verifyTokensAction } from './src/scripts/token_verification/verify-toke
 const buildPath = 'src/generated/';
 const PREFIX = 'namui';
 
+const VARIABLES_LAYER = '@layer namui.variables';
+
 // Every tokens/**/*.json file becomes its own output file in each format,
 // e.g. tokens/semantic/text.json → css/semantic/text.css, scss/semantic/_text.scss, js/semantic/text.js
 const toModule = (file: string): string =>
@@ -48,8 +50,8 @@ const swapTransform = (group: string, from: string, to: string | undefined): str
   return to ? [...newTransforms, to] : newTransforms;
 };
 
-// CSS writes colours as oklch() (the published format, step 2) with the built-in color/oklch, instead
-// of as hex with color/css.
+// CSS writes colours as oklch() (the published format) with the built-in color/oklch, instead of
+// as hex with color/css.
 const cssTransforms = swapTransform('css', 'color/css', 'color/oklch');
 // The raw export keeps colours as the palette's colour objects, so it can publish their own hex,
 // and writes font stacks as CSS font-family strings (the js group leaves them as arrays).
@@ -94,8 +96,8 @@ const withBothThemes = (token: TransformedToken): TransformedToken => {
   return { ...token, original: { ...token.original, $value: `light-dark(${light}, ${dark})` } };
 };
 
-// The built-in css/variables format (so options like `selector` keep working), with references to
-// other files resolved via withAllReferences and both themes in every semantic colour.
+// The built-in css/variables format, with references to other files resolved via withAllReferences
+// and both themes in every semantic colour. Its `selector` option nests the variables in their layer.
 const cssVariables = StyleDictionary.hooks.formats['css/variables'];
 if (!cssVariables)
   throw new Error("Style Dictionary's built-in css/variables format was not found");
@@ -103,6 +105,7 @@ const cssModule: FormatFn = (args) => {
   const dictionary = withAllReferences(args.dictionary);
   return cssVariables({
     ...args,
+    options: { ...args.options, selector: [VARIABLES_LAYER, ':root'] },
     dictionary: { ...dictionary, allTokens: dictionary.allTokens.map(withBothThemes) },
   });
 };
@@ -135,7 +138,7 @@ const jsModuleDeclarations: FormatFn = async ({ dictionary, file, options }) => 
 
 // @namui/core/js/raw: resolved values for places without CSS (canvas, React Native, email, design
 // tools), one object per theme for the app to pick at runtime. Colours are the palette's hex, the
-// fallback for consumers that can't read oklch() (step 2).
+// fallback for consumers that can't read oklch().
 const THEMES = ['light', 'dark'] as const;
 type Theme = (typeof THEMES)[number];
 
@@ -175,7 +178,13 @@ const indexFormat =
 // light-dark() only switches when the page declares both schemes. Follow the OS by default; an app
 // forces a theme by setting color-scheme: light or dark on <html>, or on any element to theme part
 // of a page.
-const COLOR_SCHEME = '\n:root {\n  color-scheme: light dark;\n}\n';
+const COLOR_SCHEME = `
+${VARIABLES_LAYER} {
+  :root {
+    color-scheme: light dark;
+  }
+}
+`;
 
 const config: Config = {
   source: ['tokens/**/*.json'],

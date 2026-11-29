@@ -1,6 +1,7 @@
 import { globSync } from 'node:fs';
 import path from 'node:path';
 
+import { MODERN_CSS_TARGET } from '@repo/shared-configs/vite/css_target';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin, type Rolldown } from 'vite';
 import dts from 'vite-plugin-dts';
@@ -89,6 +90,7 @@ export default defineConfig({
     },
     // One stylesheet per component instead of one for the whole library.
     cssCodeSplit: true,
+    cssTarget: MODERN_CSS_TARGET,
     rolldownOptions: {
       // The app brings React and the tokens; the library must not bundle its own copies.
       external: ['react', 'react/jsx-runtime', /^@namui\/core(\/|$)/],

@@ -21,7 +21,7 @@ Design tokens for the namui design system: colours and typography, defined once 
 
 Colour ramps are designed in OKLCH and every pairing is checked with the WCAG 2.2 contrast ratio.
 
-> Every pairing the semantic tokens declare passes in both themes; the token build checks them and fails if one doesn't. The build outputs the light theme only for now.
+> Every pairing the semantic tokens declare passes in both themes; the token build checks them and fails if one doesn't.
 
 ## Install
 
@@ -37,6 +37,69 @@ Inside this monorepo, use the workspace version instead:
 
 ## Usage
 
+### Setup
+
+```ts
+import '@namui/core/css'; // before all other CSS
+```
+
+This sets up everything: the cascade layer order, the [reset](#reset), the tokens, the [fonts](#fonts) and the [base styles](#base-styles). namui's component libraries only work with it loaded **before all other CSS**. The one thing that may come before it is the layer order of an app with its own layers (below).
+
+namui's CSS is in [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer). This is the current order, lowest first. It may change before `1.0`:
+
+```css
+@layer namui-reset, namui.variables, namui.fonts, namui.base, namui.components;
+```
+
+Only the setup declares it. If a component's stylesheet, or your own CSS that uses a namui layer, is read first, `namui` ranks below `namui-reset`, and the reset strips every namui style.
+
+**Split builds.** Importing the setup first isn't always enough. If your build gives namui's components a chunk of their own, the page can link that chunk ahead of the setup. Then also put the order in your HTML, ahead of any stylesheet:
+
+```html
+<head>
+  <style>
+    @layer namui-reset, namui.variables, namui.fonts, namui.base, namui.components;
+  </style>
+</head>
+```
+
+**Browsers.** namui supports Chrome 123, Edge 123, Firefox 120, Safari 17.5 (macOS and iOS) and later. Older browsers don't know `light-dark()` and drop the colours entirely. In a Vite app, set the CSS build target to match:
+
+```ts
+// vite.config.ts
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  build: { cssTarget: ['chrome123', 'edge123', 'firefox120', 'safari17.5', 'ios17.5'] },
+});
+```
+
+Without it, Vite's default target includes older browsers, so the production build rewrites `light-dark()` and a themed part of a page keeps the page's colours. The build reports nothing and the dev server looks right. If another tool compiles your CSS, give it the same targets.
+
+**Overriding namui.** CSS outside any layer beats all of namui's. To keep an override in a layer, use `namui` itself, not one of its sublayers:
+
+```css
+@layer namui {
+  :root {
+    --namui-shape-radius-md: 0;
+  }
+}
+```
+
+**Adding your own layer** is at your own risk, because it relies on the order above. Declare where it ranks before the setup, keeping `namui-reset` in the line. This one lets your styles beat the reset and lose to namui:
+
+```css
+@layer namui-reset, app, namui;
+```
+
+In a split build, the line in your HTML has to place your layer in the full order:
+
+```css
+@layer namui-reset, app, namui.variables, namui.fonts, namui.base, namui.components;
+```
+
+**Single parts.** `@namui/core/css/reset`, `@namui/core/css/tokens`, `@namui/core/fonts` and `@namui/core/css/base` load one part each. They don't declare the layer order, so the order they load in decides it: keep the one in this list. Component libraries still need the setup.
+
 ### CSS custom properties
 
 ```css
@@ -48,25 +111,27 @@ Inside this monorepo, use the workspace version instead:
 }
 ```
 
-Every token becomes a variable on `:root`, prefixed with `--namui-`. Colours are written as `oklch()` (for example `--namui-palette-purple-300: oklch(0.8400 0.0856 306.90)`); semantic and role tokens point at them with `var()`.
+Every token becomes a variable on `:root`, prefixed with `--namui-`, in the `namui.variables` layer. Colours are written as `oklch()` (for example `--namui-palette-purple-300: oklch(0.8400 0.0856 306.90)`); semantic and role tokens point at them with `var()`.
 
-Per-file entry points exist too (`@namui/core/css/semantic/text`, `@namui/core/css/primitive/palette`, …). A single file only works when the files it references are also loaded: `semantic/text.css` contains `var(--namui-color-neutral-600)`, which is defined in `role/color.css`, which in turn points at `primitive/palette.css`. Import `@namui/core/css` unless you know exactly which files you need; it also sets `color-scheme`, which the themes need (below).
+`@namui/core/css/tokens` loads the variables without the rest of the setup. Per-file entry points exist too (`@namui/core/css/semantic/text`, `@namui/core/css/primitive/palette`, …). A single file only works when the files it references are also loaded: `semantic/text.css` contains `var(--namui-color-neutral-600)`, which is defined in `role/color.css`, which in turn points at `primitive/palette.css`. Use `@namui/core/css/tokens` unless you know exactly which files you need; it also sets `color-scheme`, which the themes need (below) and single files don't set.
 
 ### Light and dark themes
 
 Every semantic colour carries both themes: `--namui-text-body: light-dark(var(--namui-color-neutral-800), var(--namui-color-neutral-200))`. The browser picks one by the [`color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme) of the element using it.
 
-- **Default: follow the OS.** `@namui/core/css` sets `:root { color-scheme: light dark; }`.
-- **Force a theme:** set `color-scheme: light` or `color-scheme: dark` on `<html>`.
-- **Theme part of a page:** set `color-scheme` on any element, for example a dark card inside a light page. Everything inside it follows.
+- **Default: follow the OS.** The tokens set `:root { color-scheme: light dark; }`.
+- **Force a theme:** put `data-namui-theme="light"` or `"dark"` on `<html>`.
+- **Theme part of a page:** put the attribute on any element, for example a dark card inside a light page. The element gets that theme's text colour and page background, and what is inside follows. Components keep their own colours, in that theme.
 
-```css
-html[data-user-theme='dark'] {
-  color-scheme: dark; /* an app's own toggle; namui only reads color-scheme */
-}
+```html
+<aside data-namui-theme="dark">…</aside>
 ```
 
-Choosing a theme (a toggle, remembering the choice, a provider) belongs to the component libraries or the app. `light-dark()` needs browsers from mid-2024 (Chrome 123, Firefox 120, Safari 17.5); older browsers drop the colours entirely.
+The attribute needs the [base styles](#base-styles). Setting only `color-scheme` on an element isn't enough: the text inside keeps the colour it inherits from the page.
+
+A production build also needs the CSS build target in [Setup](#setup).
+
+Choosing a theme (a toggle, remembering the choice, a provider) belongs to the component libraries or the app.
 
 ### SCSS variables
 
@@ -80,13 +145,11 @@ Choosing a theme (a toggle, remembering the choice, a provider) belongs to the c
 }
 ```
 
-Each SCSS variable is its CSS custom property: `namui.$text-body` compiles to `var(--namui-text-body)`. So SCSS styles follow the theme like CSS does, and the page must load `@namui/core/css`. Sass colour functions (`darken()`, `mix()`, `rgba($color, 0.5)`) can't work on a `var()`; colours come from the tokens.
+Each SCSS variable is its CSS custom property: `namui.$text-body` compiles to `var(--namui-text-body)`. So SCSS styles follow the theme like CSS does, and the page must load the variables (`@namui/core/css`, or `@namui/core/css/tokens`). Sass colour functions (`darken()`, `mix()`, `rgba($color, 0.5)`) can't work on a `var()`; colours come from the tokens.
 
 Per-file partials are available as `@namui/core/scss/<tier>/<file>` (for example `@use '@namui/core/scss/semantic/text'`). Each partial compiles on its own.
 
-Hand-written helpers come from the same entry (`namui.focus-ring`, `namui.transparent-border`, `namui.tracked-label`, `namui.text-style`, `namui.component-layer`) and are not in the per-file partials. Each helper is one file in `src/scss/` (`_focus-ring.scss`), forwarded from `src/scss/_index.scss`. A helper that several components are certain to need starts here; any other starts in the component package that first needs it, and moves here when a second component or framework does.
-
-`@include namui.component-layer { ... }` declares namui's [cascade layer](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) order and puts the rules inside it in `namui.components`.
+Hand-written helpers come from the same entry (`namui.focus-ring`, `namui.transparent-border`, `namui.tracked-label`, `namui.text-style`) and are not in the per-file partials. Each helper is one file in `src/scss/` (`_focus-ring.scss`), forwarded from `src/scss/_index.scss`. A helper that several components are certain to need starts here; any other starts in the component package that first needs it, and moves here when a second component or framework does.
 
 ### JavaScript / TypeScript
 
@@ -96,7 +159,7 @@ import { TextBody, FillPrimary } from '@namui/core/js/index';
 import { TextBody } from '@namui/core/js/semantic/text';
 ```
 
-Each token is a PascalCase constant holding its CSS custom property: `TextBody` is `'var(--namui-text-body)'`. CSS-in-JS styles and inline styles follow the theme without re-rendering; the page must load `@namui/core/css`.
+Each token is a PascalCase constant holding its CSS custom property: `TextBody` is `'var(--namui-text-body)'`. CSS-in-JS styles and inline styles follow the theme without re-rendering; the page must load the variables, as for SCSS.
 
 ### Raw values (no CSS)
 
@@ -111,49 +174,35 @@ context.fillStyle = tokens.TextBody; // '#3b4655' in light, '#d9dee7' in dark
 
 The app decides which object to use. On the web, to read the value the page is currently showing, use `getComputedStyle(element).getPropertyValue('--namui-text-body')` instead, and read it again when the theme changes.
 
-### Fonts (opt-in)
+### Fonts
 
-namui is designed around [Quicksand](https://fonts.google.com/specimen/Quicksand), a variable font (weights 300–700). Core ships the font, but loading it is up to the app:
+namui is designed around [Quicksand](https://fonts.google.com/specimen/Quicksand), a variable font (weights 300–700). Core ships the font, and the setup declares it with `@font-face` (family `Quicksand`, `font-display: swap`). `@namui/core/fonts` loads that declaration on its own.
 
-```css
-@import '@namui/core/fonts';
-```
+The setup sets the family on `<html>` (in the [base styles](#base-styles)), and the reset lets form controls such as `<button>` inherit it. Text styles don't set it. If you load parts on their own: without the base styles, set `font-family: var(--namui-font-family-sans)` on `<html>` yourself; without the reset, give form controls `font-family: inherit`.
 
-The app sets the family once, at the root: `html { font-family: var(--namui-font-family-sans); }`. Text styles don't set it, and form controls such as `<button>` need `font-family: inherit` because browsers don't pass the page's font to them.
-
-The import declares `@font-face` for the family `Quicksand` with `font-display: swap`. It is not part of `@namui/core/css`, so apps that host fonts their own way (their own CDN, their own `font-display`) skip it and declare the family themselves.
+To host Quicksand your own way (your own CDN, your own `font-display`), declare your own `@font-face` for `Quicksand` outside any layer; it replaces namui's.
 
 To preload the file, reference it through the package: `@namui/core/fonts/quicksand/Quicksand-VariableFont_wght.woff2` (how that becomes a URL depends on your bundler).
 
 The file is the original font in a WOFF2 container: same glyphs and metadata, not subset. Its license (SIL OFL 1.1) sits next to it, at `@namui/core/fonts/quicksand/OFL.txt`.
 
-### Reset (opt-in)
+### Reset
 
-```css
-@layer namui-reset, app, namui; /* first, so your app's styles beat the reset */
-@import '@namui/core/css/reset';
-```
-
-A copy of [The New CSS Reset](https://github.com/elad2412/the-new-css-reset), in the `namui-reset` [cascade layer](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer). It strips almost every browser style, so until something styles them again:
+A copy of [The New CSS Reset](https://github.com/elad2412/the-new-css-reset), in the `namui-reset` layer. It is part of the setup, and `@namui/core/css/reset` loads it on its own. It strips almost every browser style, so until something styles them again:
 
 - headings, links and lists look like plain text;
 - text inputs and checkboxes are invisible;
-- focused elements have no focus ring.
+- focused elements have no focus ring (the [base styles](#base-styles) give it back).
 
-Sass users can load the source instead. The `.scss` extension is required. Sass wants `@use` before
-any other rule, so keep your layer order in a partial and load that first:
+### Base styles
 
-```scss
-// _layers.scss
-@layer namui-reset, app, namui;
-```
+A few rules for the whole page, in the `namui.base` layer. They are part of the setup, and `@namui/core/css/base` loads them on their own, which needs the tokens.
 
-```scss
-@use 'layers'; // before anything from namui
-@use '@namui/core/css/reset/reset.scss';
-```
+- `<html>` gets namui's font, text colour and page background.
+- [`data-namui-theme`](#light-and-dark-themes) themes the element it is on.
+- Whatever shows keyboard focus (`:focus-visible`) gets namui's focus ring.
 
-Putting the `@layer` line after the reset's `@use` instead compiles, but ranks your app above namui.
+Like the rest of namui, they beat styles in a layer of yours that ranks below namui. To change them, use unlayered CSS or `@layer namui` (see [Setup](#setup)).
 
 ## How the tokens are organised
 

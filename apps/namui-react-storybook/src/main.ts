@@ -1,6 +1,7 @@
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { MODERN_CSS_TARGET } from '@repo/shared-configs/vite/css_target';
 import { defineMain } from '@storybook/react-vite/node';
 import { defaultClientConditions, mergeConfig } from 'vite';
 
@@ -42,6 +43,9 @@ const config = defineMain({
       resolve: {
         // Setting conditions replaces Vite's defaults, so they are listed again.
         conditions: [SOURCE_CONDITION, ...defaultClientConditions],
+      },
+      build: {
+        cssTarget: MODERN_CSS_TARGET,
       },
     }),
 });

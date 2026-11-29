@@ -25,10 +25,6 @@
  * SOFTWARE.
  */
 
-@use '../scss/layer-order' as order;
-
-@include order.layer-order;
-
 @layer namui-reset {
   /***
     The new CSS reset - version 1.11.3 (last updated 25.08.2024)

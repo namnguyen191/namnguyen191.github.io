@@ -4,7 +4,7 @@
 @use '@namui/core/scss/semantic/control';
 @use '@namui/core/scss/semantic/shape';
 
-@include namui.component-layer {
+@layer namui.components {
   .namui-button {
     display: inline-block;
     overflow: hidden;

@@ -1,9 +1,3 @@
-body {
-  font-family: var(--namui-font-family-sans);
-  background: var(--namui-surface-page);
-  color: var(--namui-text-body);
-}
-
 /* Docs pages sit on Storybook's own background; use the page surface like the stories do. */
 .sbdocs.sbdocs-wrapper:has(.with-theme) {
   background: var(--namui-surface-page) !important;
@@ -11,4 +5,43 @@ body {
     font-family: var(--namui-font-family-sans) !important;
     color: var(--namui-text-body) !important;
   }
+}
+
+/*
+ * namui's reset also reaches Storybook's own UI on docs pages, where it hides radio buttons. Give
+ * that UI the browser's styles back, everywhere except where a story is drawn. The excluded elements
+ * are the ones the reset skips: reverting an SVG would remove its drawing. `:where` keeps this weaker
+ * than Storybook's own rules.
+ */
+:where(
+  .sbdocs-wrapper,
+  .sbdocs-wrapper
+    :not(.docs-story, .docs-story *, iframe, canvas, img, svg, svg *, symbol *, video, audio)
+) {
+  all: revert;
+}
+
+/*
+ * pseudo-states add the focus-visible styles into all element when toggling it from the toolbar
+ * even for elements that is not focusable. This rule is to prevent that
+ */
+.pseudo-focus-visible-all
+  :is(
+    :not(
+      a[href],
+      area[href],
+      button,
+      input,
+      select,
+      textarea,
+      summary,
+      iframe,
+      audio[controls],
+      video[controls],
+      [tabindex],
+      [contenteditable]
+    ),
+    :disabled
+  ) {
+  outline: none;
 }

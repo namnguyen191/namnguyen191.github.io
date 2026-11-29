@@ -28,7 +28,7 @@ export const LIGHTNESS_SCALE = {
   [K in Step]: number;
 };
 
-// Slate's hand-picked chroma from step 6: lowest at the ends, highest in the middle.
+// Slate's hand-picked chroma: lowest at the ends, highest in the middle.
 const SLATE_CHROMA = {
   50: 0.004,
   100: 0.008,
@@ -66,5 +66,5 @@ export const LIGHTNESS_TOLERANCE = 0.002;
 // oxlint-disable-next-line typescript/no-unsafe-type-assertion
 export const LILAC_HEX = '#d9bcf7' as Hex;
 
-// Step 9 policy: neighbouring steps fail below the just-noticeable difference.
+// Policy: neighbouring steps fail below the just-noticeable difference.
 export const MIN_NEIGHBOUR_DELTA_E_OK = JUST_NOTICEABLE_DELTA_E_OK;

@@ -49,7 +49,7 @@ const spellingsOf = (color: DtcgColor): [oklch: Spelling, hex: Spelling] => {
   ];
 };
 
-// Either spelling can be what a user sees, so every check uses the worse of the two (step 9).
+// Either spelling can be what a user sees, so every check uses the worse of the two.
 export const minContrastRatio = (a: DtcgColor, b: DtcgColor): number => {
   const [oklchA, hexA] = spellingsOf(a);
   const [oklchB, hexB] = spellingsOf(b);

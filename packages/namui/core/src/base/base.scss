@@ -1,0 +1,28 @@
+@use '../scss' as namui;
+
+@layer namui.base {
+  html {
+    font-family: namui.$font-family-sans;
+    color: namui.$text-body;
+    background: namui.$surface-page;
+  }
+
+  [data-namui-theme='light'] {
+    color-scheme: light;
+  }
+
+  [data-namui-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  // Descendants inherit the page's finished text colour, so a themed area sets its own.
+  [data-namui-theme='light'],
+  [data-namui-theme='dark'] {
+    color: namui.$text-body;
+    background: namui.$surface-page;
+  }
+
+  :focus-visible {
+    @include namui.focus-ring;
+  }
+}

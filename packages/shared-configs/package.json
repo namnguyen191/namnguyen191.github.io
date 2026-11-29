@@ -13,7 +13,8 @@
     "./typescript/vitest_base": "./typescript/tsconfig.vitest.base.json",
     "./typescript/react_vitest_base": "./typescript/tsconfig.react.vitest.base.json",
     "./typescript/angular_base": "./typescript/tsconfig.angular.base.json",
-    "./typescript/react_base": "./typescript/tsconfig.react.base.json"
+    "./typescript/react_base": "./typescript/tsconfig.react.base.json",
+    "./vite/css_target": "./vite/css-target.ts"
   },
   "devDependencies": {
     "angular-eslint": "catalog:angular-latest",

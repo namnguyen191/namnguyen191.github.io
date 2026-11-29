@@ -1,9 +1,13 @@
 import { cpSync, globSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 import { compile } from 'sass';
 import { defineConfig as defineViteConfig, mergeConfig, type Plugin } from 'vite';
 import dts from 'vite-plugin-dts';
 import { defineConfig as defineVitestConfig } from 'vitest/config';
+
+// Published compiled only (`compileBase`), so the source isn't copied.
+const BASE_STYLES = join('src', 'base', 'base.scss');
 
 const copyStyles = (): Plugin => ({
   name: 'namui:copy-styles',
@@ -12,21 +16,22 @@ const copyStyles = (): Plugin => ({
     cpSync('src', 'dist', {
       recursive: true,
       filter: (source) =>
-        statSync(source).isDirectory() || source.endsWith('.scss') || source.endsWith('.css'),
+        source !== BASE_STYLES &&
+        (statSync(source).isDirectory() || source.endsWith('.scss') || source.endsWith('.css')),
     });
-    // The opt-in fonts entry (`@namui/core/fonts`) is published as it is: the stylesheet, the font
+    // The fonts entry (`@namui/core/fonts`) is published as it is: the stylesheet, the font
     // files and their license. The filter above only lets stylesheets through.
     cpSync('src/fonts', 'dist/fonts', { recursive: true });
   },
 });
 
-// Apps import the reset as plain CSS, so unlike the other SCSS files it is compiled here.
-const compileReset = (): Plugin => ({
-  name: 'namui:compile-reset',
+// Apps import the base styles as plain CSS, so the build compiles the Sass.
+const compileBase = (): Plugin => ({
+  name: 'namui:compile-base',
   apply: 'build',
   writeBundle(): void {
-    mkdirSync('dist/reset', { recursive: true });
-    writeFileSync('dist/reset/reset.css', compile('src/reset/reset.scss').css);
+    mkdirSync('dist/base', { recursive: true });
+    writeFileSync('dist/base/base.css', compile(BASE_STYLES).css);
   },
 });
 
@@ -44,7 +49,7 @@ const viteConfig = defineViteConfig({
       },
     }),
     copyStyles(),
-    compileReset(),
+    compileBase(),
   ],
   build: {
     lib: {
