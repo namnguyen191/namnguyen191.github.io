@@ -22,6 +22,14 @@
     background: namui.$surface-page;
   }
 
+  // The reset leaves these in the page font, and `pre` in the browser's smaller `monospace`.
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: namui.$font-family-mono;
+  }
+
   :focus-visible {
     @include namui.focus-ring;
   }

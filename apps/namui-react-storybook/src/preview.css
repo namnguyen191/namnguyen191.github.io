@@ -6,6 +6,12 @@
     color: var(--namui-text-body) !important;
   }
 
+  /* More specific than the rule above, so code and the highlighted spans in source blocks keep mono. */
+  & :is(code, kbd, samp, pre, .docblock-source),
+  & :is(code, kbd, samp, pre, .docblock-source) * {
+    font-family: var(--namui-font-family-mono) !important;
+  }
+
   /* Storybook draws code, and the button that copies it, light in both themes. */
   & :is(code, .docblock-source) {
     color-scheme: inherit !important;

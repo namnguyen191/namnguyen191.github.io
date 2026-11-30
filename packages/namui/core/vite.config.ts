@@ -1,5 +1,5 @@
-import { cpSync, globSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { cpSync, globSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
 
 import { compile } from 'sass';
 import { defineConfig as defineViteConfig, mergeConfig, type Plugin } from 'vite';
@@ -13,14 +13,14 @@ const copyStyles = (): Plugin => ({
   name: 'namui:copy-styles',
   apply: 'build',
   writeBundle(): void {
-    cpSync('src', 'dist', {
-      recursive: true,
-      filter: (source) =>
-        source !== BASE_STYLES &&
-        (statSync(source).isDirectory() || source.endsWith('.scss') || source.endsWith('.css')),
-    });
+    // File by file, so that only folders holding a stylesheet are created.
+    for (const file of globSync('src/**/*.{css,scss}')) {
+      if (file !== BASE_STYLES) {
+        cpSync(file, join('dist', relative('src', file)));
+      }
+    }
     // The fonts entry (`@namui/core/fonts`) is published as it is: the stylesheet, the font
-    // files and their license. The filter above only lets stylesheets through.
+    // files and their license. The loop above only copies stylesheets.
     cpSync('src/fonts', 'dist/fonts', { recursive: true });
   },
 });

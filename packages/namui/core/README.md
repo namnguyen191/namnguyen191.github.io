@@ -18,7 +18,7 @@ pnpm add @namui/core
 import '@namui/core/css'; // before all other CSS
 ```
 
-This sets up everything: the cascade layer order, a reset that strips almost every browser style, the tokens, the Quicksand font and the base styles for the page. NAMUI's component libraries only work with it loaded **before all other CSS**. The one thing that may come before it is the layer order of an app with its own layers (below).
+This sets up everything: the cascade layer order, a reset that strips almost every browser style, the tokens, the fonts (Quicksand and IBM Plex Mono) and the base styles for the page. NAMUI's component libraries only work with it loaded **before all other CSS**. The one thing that may come before it is the layer order of an app with its own layers (below).
 
 NAMUI's CSS is in [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer). This is the current order, lowest first. It may change before `1.0`:
 
@@ -77,7 +77,8 @@ In a split build, the line in your HTML has to place your layer in the full orde
 
 - The reset removes focus rings, which the base styles give back.
 - The base styles need the tokens.
-- Without the base styles, set `font-family: var(--namui-font-family-sans)` on `<html>` yourself.
+- Without the base styles, set `font-family: var(--namui-font-family-sans)` on `<html>`, and
+  `var(--namui-font-family-mono)` on `<code>`, `<kbd>`, `<samp>` and `<pre>`, yourself.
 - Without the reset, give form controls `font-family: inherit`.
 
 ## Light and dark themes
@@ -88,21 +89,21 @@ A page follows the operating system's theme. `data-namui-theme="light"` or `"dar
 
 `<tier>` is `primitive`, `role` or `semantic`.
 
-| Import                           | Gives you                                                           |
-| -------------------------------- | ------------------------------------------------------------------- |
-| `@namui/core/css`                | The setup                                                           |
-| `@namui/core/css/tokens`         | Every token as CSS variables                                        |
-| `@namui/core/css/<tier>/<file>`  | One token file as CSS variables                                     |
-| `@namui/core/css/reset`          | The reset                                                           |
-| `@namui/core/css/base`           | The base styles                                                     |
-| `@namui/core/fonts`              | The `@font-face` declaration for Quicksand                          |
-| `@namui/core/fonts/*`            | The font files and their license (`quicksand/OFL.txt`, SIL OFL 1.1) |
-| `@namui/core/scss`               | Every token as SCSS variables, and the mixins                       |
-| `@namui/core/scss/<tier>/<file>` | One token file as SCSS variables                                    |
-| `@namui/core/js/index`           | Every token as a JavaScript constant                                |
-| `@namui/core/js/<tier>/<file>`   | One token file as constants                                         |
-| `@namui/core/js/raw`             | Resolved values, one object per theme                               |
-| `@namui/core`                    | `getPaletteInfo()`                                                  |
+| Import                           | Gives you                                                         |
+| -------------------------------- | ----------------------------------------------------------------- |
+| `@namui/core/css`                | The setup                                                         |
+| `@namui/core/css/tokens`         | Every token as CSS variables                                      |
+| `@namui/core/css/<tier>/<file>`  | One token file as CSS variables                                   |
+| `@namui/core/css/reset`          | The reset                                                         |
+| `@namui/core/css/base`           | The base styles                                                   |
+| `@namui/core/fonts`              | The `@font-face` declarations for Quicksand and IBM Plex Mono     |
+| `@namui/core/fonts/*`            | The font files and their licenses (`<font>/OFL.txt`, SIL OFL 1.1) |
+| `@namui/core/scss`               | Every token as SCSS variables, and the mixins                     |
+| `@namui/core/scss/<tier>/<file>` | One token file as SCSS variables                                  |
+| `@namui/core/js/index`           | Every token as a JavaScript constant                              |
+| `@namui/core/js/<tier>/<file>`   | One token file as constants                                       |
+| `@namui/core/js/raw`             | Resolved values, one object per theme                             |
+| `@namui/core`                    | `getPaletteInfo()`                                                |
 
 ## Using tokens
 

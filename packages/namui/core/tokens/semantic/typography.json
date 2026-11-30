@@ -3,6 +3,10 @@
     "$type": "fontFamily",
     "sans": {
       "$value": "{font-family.quicksand}"
+    },
+    "mono": {
+      "$value": "{font-family.ibm-plex-mono}",
+      "$description": "Code, keys, and text whose characters must be told apart (IDs, hashes) or line up (number columns)."
     }
   },
   "text-style": {

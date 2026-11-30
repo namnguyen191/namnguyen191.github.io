@@ -4,6 +4,10 @@
     "quicksand": {
       "$value": ["Quicksand", "system-ui"],
       "$description": "Quicksand, then the OS UI font while it loads or if it fails. The typeface itself ships through @namui/core/fonts."
+    },
+    "ibm-plex-mono": {
+      "$value": ["IBM Plex Mono", "ui-monospace", "monospace"],
+      "$description": "IBM Plex Mono, then a monospace font while it loads or if it fails (only Safari knows ui-monospace). The typeface itself ships through @namui/core/fonts."
     }
   }
 }

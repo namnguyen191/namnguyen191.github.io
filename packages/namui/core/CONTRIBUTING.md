@@ -80,8 +80,17 @@ framework does.
 
 ## Fonts
 
-`src/fonts/quicksand/` holds the original font in a WOFF2 container: same glyphs and metadata, not
-subset. Its license (`OFL.txt`) stays next to it.
+`src/fonts/<font>/` holds each font in a WOFF2 container, converted from the original download
+without changes: same glyphs and metadata, not subset. The OFL counts a subset as a modified font,
+which can't keep a reserved name, and both fonts reserve theirs. Each font's license (`OFL.txt`)
+sits next to it.
+
+To convert a face, with [fontTools](https://github.com/fonttools/fonttools)
+(`pip install fonttools brotli`):
+
+```sh
+fonttools ttLib.woff2 compress -o src/fonts/<font>/<Face>.woff2 <Face>.ttf
+```
 
 ## Supported browsers
 

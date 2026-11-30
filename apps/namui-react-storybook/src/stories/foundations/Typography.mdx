@@ -82,29 +82,59 @@ Only semantic tokens read these. They are named by word because their values are
 - **Weight:** `regular` for reading, `semibold` for titles and labels, and `bold` for `display` and
   `overline`.
 
-## Font
+## Fonts
 
-NAMUI is designed around [Quicksand](https://fonts.google.com/specimen/Quicksand), a variable font
-with weights 300 to 700. `@namui/core` ships it, and the setup declares it with `@font-face`
-(`font-display: swap`). `@namui/core/fonts` loads that declaration on its own.
+`@namui/core` ships two fonts, and the setup declares them with `@font-face`
+(`font-display: swap`). `@namui/core/fonts` loads those declarations on its own.
 
-Its soft, rounded shapes suit NAMUI's pastel colours, and it covers Vietnamese. It has two
-trade-offs, and NAMUI has no monospace font for those cases yet:
+The base styles set Quicksand on `<html>`, and IBM Plex Mono on `<code>`, `<kbd>`, `<samp>` and
+`<pre>`. The reset lets form controls such as `<button>` inherit the page font. If you load parts on
+their own:
+
+- Without the base styles, set `font-family: var(--namui-font-family-sans)` on `<html>`, and
+  `var(--namui-font-family-mono)` on `<code>`, `<kbd>`, `<samp>` and `<pre>`.
+- Without the reset, give form controls `font-family: inherit`.
+
+### Quicksand
+
+NAMUI is designed around [Quicksand](https://fonts.google.com/specimen/Quicksand)
+(`font-family.sans`), a variable font with weights 300 to 700. Its soft, rounded shapes suit
+NAMUI's pastel colours, and it covers Vietnamese. It has two trade-offs, which IBM Plex Mono covers:
 
 - It has no tabular figures, so digits don't line up in columns.
 - A capital `I` and a lowercase `l` look almost the same.
 
-The base styles set the font on `<html>`, and the reset lets form controls such as `<button>` inherit
-it. If you load parts on their own:
+### IBM Plex Mono
 
-- Without the base styles, set `font-family: var(--namui-font-family-sans)` on `<html>`.
-- Without the reset, give form controls `font-family: inherit`.
+[IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) (`font-family.mono`) is for text
+read character by character or in columns: code, keys, IDs and hashes, and numbers that must line
+up. Every character has the same width, `I`, `l` and `1` differ, and zero has a dot. It covers
+Vietnamese.
 
-To host Quicksand your own way, such as from your own CDN or with another `font-display`, declare
-your own `@font-face` for `Quicksand` outside any layer. It replaces NAMUI's.
+It has one face for each `font-weight` token, upright and italic, so mono text keeps the weight of
+the text around it. Until it loads, text shows in a monospace fallback, so code doesn't reflow
+when it arrives.
 
-To preload the file, reference
-`@namui/core/fonts/quicksand/Quicksand-VariableFont_wght.woff2`. How that becomes a URL depends on
-your bundler.
+To use another monospace font, load it yourself and override the role, keeping a monospace
+fallback:
 
-The font's license (SIL OFL 1.1) is at `@namui/core/fonts/quicksand/OFL.txt`.
+```css
+@layer namui {
+  :root {
+    --namui-font-family-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+}
+```
+
+### Hosting the fonts yourself
+
+To host a font your own way, such as from your own CDN or with another `font-display`, declare
+your own `@font-face` outside any layer. It replaces NAMUI's face with the same family, weight and
+style, so declare every face you want to replace.
+
+To preload a file, reference it under `@namui/core/fonts/`, such as
+`quicksand/Quicksand-VariableFont_wght.woff2` or `ibm-plex-mono/IBMPlexMono-Regular.woff2`. How that
+becomes a URL depends on your bundler.
+
+The licenses (SIL OFL 1.1) are at `@namui/core/fonts/quicksand/OFL.txt` and
+`@namui/core/fonts/ibm-plex-mono/OFL.txt`.
