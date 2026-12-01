@@ -1,0 +1,11 @@
+/*
+ * @meowllow/core/css: everything Meowllow needs, to be loaded before all other CSS. It is the only
+ * file that declares the cascade layer order. The paths are those of the built package.
+ */
+@layer meowllow-reset, meowllow.variables, meowllow.fonts, meowllow.base, meowllow.components;
+
+@import './reset/reset.css';
+@import './generated/css/index.css';
+@import './fonts/fonts.css';
+/* Compiled from base/base.scss by the build. */
+@import './base/base.css';

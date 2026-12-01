@@ -1,0 +1,64 @@
+/* Docs pages sit on Storybook's own background; use the page surface like the stories do. */
+.sbdocs.sbdocs-wrapper:has(.with-theme) {
+  background: var(--meowllow-surface-page) !important;
+  & * {
+    font-family: var(--meowllow-font-family-sans) !important;
+    color: var(--meowllow-text-body) !important;
+  }
+
+  /* More specific than the rule above, so code and the highlighted spans in source blocks keep mono. */
+  & :is(code, kbd, samp, pre, .docblock-source),
+  & :is(code, kbd, samp, pre, .docblock-source) * {
+    font-family: var(--meowllow-font-family-mono) !important;
+  }
+
+  /* Storybook draws code, and the button that copies it, light in both themes. */
+  & :is(code, .docblock-source) {
+    color-scheme: inherit !important;
+    background: var(--meowllow-surface-card) !important;
+    border-color: var(--meowllow-border-subtle) !important;
+  }
+
+  & :is(a, a *) {
+    color: var(--meowllow-text-link) !important;
+  }
+}
+
+/*
+ * Meowllow's reset also reaches Storybook's own UI on docs pages, where it hides radio buttons.
+ * Give that UI the browser's styles back, everywhere except where a story is drawn. The excluded
+ * elements are the ones the reset skips: reverting an SVG would remove its drawing. `:where` keeps
+ * this weaker than Storybook's own rules.
+ */
+:where(
+  .sbdocs-wrapper,
+  .sbdocs-wrapper
+    :not(.docs-story, .docs-story *, iframe, canvas, img, svg, svg *, symbol *, video, audio)
+) {
+  all: revert;
+}
+
+/*
+ * pseudo-states add the focus-visible styles into all element when toggling it from the toolbar
+ * even for elements that is not focusable. This rule is to prevent that
+ */
+.pseudo-focus-visible-all
+  :is(
+    :not(
+      a[href],
+      area[href],
+      button,
+      input,
+      select,
+      textarea,
+      summary,
+      iframe,
+      audio[controls],
+      video[controls],
+      [tabindex],
+      [contenteditable]
+    ),
+    :disabled
+  ) {
+  outline: none;
+}

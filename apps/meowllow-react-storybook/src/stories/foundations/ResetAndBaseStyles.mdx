@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Reset and base styles" />
+
+{/* Gives this page Meowllow's colours: see preview.css. */}
+
+<div className="with-theme" />
+
+# Reset and base styles
+
+Both are part of the setup, `import '@meowllow/core/css';`, which loads before all other CSS.
+
+## Reset
+
+A copy of [The New CSS Reset](https://github.com/elad2412/the-new-css-reset), in the
+`meowllow-reset` layer. It strips almost every browser style, so until something styles them again:
+
+- headings, links and lists look like plain text;
+- text inputs and checkboxes are invisible;
+- focused elements have no focus ring (the base styles give it back).
+
+Elements keep their `display` value, and every element uses `box-sizing: border-box`. `<pre>` and
+modal dialogs keep the browser's own styles.
+
+`@meowllow/core/css/reset` loads the reset on its own.
+
+## Base styles
+
+A few rules for the whole page, in the `meowllow.base` layer:
+
+- `<html>` gets Meowllow's font, text colour and page background.
+- `<code>`, `<kbd>`, `<samp>` and `<pre>` get Meowllow's monospace font.
+- `data-meowllow-theme="light"` or `"dark"` themes the element it is on. See Theming.
+- Whatever shows keyboard focus (`:focus-visible`) gets Meowllow's focus ring.
+
+`@meowllow/core/css/base` loads them on their own. They need the tokens.
+
+## Changing them
+
+- **Styling elements again:** your CSS beats the reset.
+- **Changing a base style:** use CSS outside any layer, or `@layer meowllow`. A layer of yours that
+  ranks below `meowllow` loses to the base styles.
+
+"Setup" in the `@meowllow/core` README has the layer order, and how to add a layer of your own.

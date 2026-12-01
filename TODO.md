@@ -28,7 +28,7 @@ Repo-wide work that isn't done yet. Package-specific work lives in that package'
 
   Leaning towards option 1 if every change should go live, option 3 for deliberate releases.
 
-## Changeset for @namui
+## Changeset for @meowllow
 
 Just make sure that changeset is working properly for this. Might need to get a better understanding of what changeset actually do
 

@@ -1,0 +1,75 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Colour" />
+
+{/* Gives this page Meowllow's colours: see preview.css. */}
+
+<div className="with-theme" />
+
+# Colour
+
+Meowllow's colours are tokens. Every semantic colour pairing meets
+[WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA.
+
+## Tiers
+
+Each tier points only at the one before it:
+
+1. **Primitive:** every raw colour, such as `palette.purple.600`. The Palette page shows them all.
+2. **Role:** gives a palette a job, such as `color.primary.600`.
+3. **Semantic:** a colour for a purpose, such as `text.link`.
+
+Use semantic colours. Rebranding then means changing role colours, and adjusting a theme means
+changing semantic ones, without touching component code.
+
+## Names
+
+A semantic colour is named `category.meaning.state`. The resting state has no suffix, as in
+`fill.primary`. The hover colour of that fill is `fill.primary.hover`:
+
+- **CSS:** `var(--meowllow-fill-primary-hover)`
+- **SCSS:** `meowllow.$fill-primary-hover`
+- **JS:** `FillPrimaryHover`
+
+## Categories
+
+The category says where the colour goes. Ratios are the minimum contrast.
+
+- `surface`: passive backgrounds, such as the page, cards, rows and banners.
+- `fill`: a control's background, such as a button's or an input's.
+- `text`: text, at 4.5:1.
+- `icon`: icons, at 3:1.
+- `border`: control edges, dividers, the focus ring and selection indicators, at 3:1.
+
+Surfaces and fills have no minimum of their own: what sits on them is checked against them. Names
+with `subtle` or `disabled` are exempt.
+
+## Words in names
+
+- `primary`, `secondary`: button emphasis only (filled lilac, brand outline). Never a text level or
+  a second brand colour.
+- `heading`, `body`, `muted`: text emphasis, strongest to weakest.
+- `muted`: lower emphasis but still read, such as helper text, captions and supporting icons.
+- `subtle`: decoration that carries no information on its own, such as dividers and card edges.
+- `disabled`: part of a disabled control. Always less prominent than the enabled version.
+- `on-*`: content placed on that fill, and only there.
+- `error`, `warning`, `success`, `info`: a status. Always show it with an icon and a text label,
+  never by colour alone.
+- `hover`, `pressed`, `selected`: interaction states.
+- `page`, `card`: the container a row sits in. Use the matching one, because the dark theme uses
+  different shades in each.
+
+## Pick a foreground by what it sits on
+
+Neutral surfaces and a status's own banner take `text.error`. The solid error button, `fill.error`,
+takes `text.on-error`.
+
+## All colours
+
+Each stylesheet lists its colours, with both themes' values and what each is for:
+
+- `@meowllow/core/css/semantic/surface`
+- `@meowllow/core/css/semantic/fill`
+- `@meowllow/core/css/semantic/text`
+- `@meowllow/core/css/semantic/icon`
+- `@meowllow/core/css/semantic/border`

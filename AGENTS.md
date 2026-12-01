@@ -4,13 +4,13 @@ A pnpm and Turborepo monorepo.
 
 ## Map
 
-NAMUI, the design system:
+Meowllow, the design system:
 
-| Path                         | What it is                                         |
-| ---------------------------- | -------------------------------------------------- |
-| `packages/namui/core`        | `@namui/core`: design tokens, CSS and Sass helpers |
-| `packages/namui/react`       | `@namui/react`: React components                   |
-| `apps/namui-react-storybook` | NAMUI's documentation, and `@namui/react`'s tests  |
+| Path                            | What it is                                              |
+| ------------------------------- | ------------------------------------------------------- |
+| `packages/meowllow/core`        | `@meowllow/core`: design tokens, CSS and Sass helpers   |
+| `packages/meowllow/react`       | `@meowllow/react`: React components                     |
+| `apps/meowllow-react-storybook` | Meowllow's documentation, and `@meowllow/react`'s tests |
 
 Everything else:
 
@@ -29,7 +29,7 @@ Work is done when formatting, lint, types and tests pass for every package it af
 
 - **Lint rules stay on.** Fix the code instead of disabling a rule. If a rule really doesn't fit a
   case, say why and ask before disabling it.
-- **The name is NAMUI** in prose. Package names and code stay `namui`.
+- **The name is Meowllow** in prose. Package names and code use `meowllow`.
 - **Small files**, each with one job.
 - **Comments say why, not what**, and a convention is explained once (in a `CONTRIBUTING.md`,
   `TESTING.md` or README), not in a header repeated in every file that follows it.
