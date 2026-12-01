@@ -1,11 +1,10 @@
-// oxlint-disable import/no-relative-parent-imports
 import type { ReactElement } from 'react';
 
-import databaseImgUrl from '../../../assets/database.svg';
-import deploymentImgUrl from '../../../assets/deployment.svg';
-import developmentImgUrl from '../../../assets/development.svg';
-import frontendImgUrl from '../../../assets/front-end.svg';
-import { FloatingCard } from '../../../components/FloatingCard/FloatingCard';
+import databaseImgUrl from '#assets/database.svg';
+import deploymentImgUrl from '#assets/deployment.svg';
+import developmentImgUrl from '#assets/development.svg';
+import frontendImgUrl from '#assets/front-end.svg';
+import { FloatingCard } from '#components/FloatingCard/FloatingCard.tsx';
 
 import styles from './SectionSkills.module.scss';
 

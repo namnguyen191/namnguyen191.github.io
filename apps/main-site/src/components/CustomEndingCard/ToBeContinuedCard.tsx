@@ -1,8 +1,7 @@
 // oxlint-disable react/jsx-max-depth
 import type { ReactElement } from 'react';
 
-// oxlint-disable-next-line import/no-relative-parent-imports
-import { RotatingCard } from '../RotatingCard/RotatingCard';
+import { RotatingCard } from '#components/RotatingCard/RotatingCard.tsx';
 
 import styles from './ToBeContinuedCard.module.scss';
 

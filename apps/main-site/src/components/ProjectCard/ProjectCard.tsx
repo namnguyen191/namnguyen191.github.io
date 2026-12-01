@@ -1,9 +1,10 @@
-// oxlint-disable import/no-relative-parent-imports no-magic-numbers
+// oxlint-disable no-magic-numbers
 import chroma from 'chroma-js';
 import type { ReactElement } from 'react';
 
-import { RotatingCard } from '../RotatingCard/RotatingCard';
-import { ToolTip } from '../ToolTip/ToolTip';
+import { RotatingCard } from '#components/RotatingCard/RotatingCard.tsx';
+import { ToolTip } from '#components/ToolTip/ToolTip.tsx';
+
 import GithubIconUrl from './images/github-square-brands.svg';
 
 import styles from './ProjectCard.module.scss';

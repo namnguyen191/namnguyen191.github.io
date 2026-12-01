@@ -1,11 +1,10 @@
-// oxlint-disable import/no-relative-parent-imports
 import type { CSSProperties, ReactElement } from 'react';
 
-import djuiImgUrl from '../../../assets/dj-ui.webp';
-import namPhotoUrl from '../../../assets/nam-photo-no-bg.webp';
-import natourImgUrl from '../../../assets/natour.webp';
-import { BubbleDisplay } from '../../../components/BubbleDisplay/BubbleDisplay';
-import { TypeWriter } from '../../../components/TypeWriter/TypeWriter';
+import djuiImgUrl from '#assets/dj-ui.webp';
+import namPhotoUrl from '#assets/nam-photo-no-bg.webp';
+import natourImgUrl from '#assets/natour.webp';
+import { BubbleDisplay } from '#components/BubbleDisplay/BubbleDisplay.tsx';
+import { TypeWriter } from '#components/TypeWriter/TypeWriter.tsx';
 
 import styles from './SectionIntro.module.scss';
 

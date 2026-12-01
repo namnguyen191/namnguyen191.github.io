@@ -1,7 +1,6 @@
-// oxlint-disable import/no-relative-parent-imports
 // oxlint-disable-next-line import/no-namespace
-import * as paletteTokens from '../generated/js/primitive/palette.js';
-import { light, type Tokens } from '../generated/js/raw.js';
+import * as paletteTokens from './generated/js/primitive/palette.js';
+import { light, type Tokens } from './generated/js/raw.js';
 
 export interface ColorValue {
   cssVar: string;

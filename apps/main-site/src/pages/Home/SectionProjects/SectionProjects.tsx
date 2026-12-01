@@ -1,11 +1,11 @@
-// oxlint-disable import/no-relative-parent-imports no-console
+// oxlint-disable no-console
 import pLimit from 'p-limit';
 import { useEffect, useState, type ReactElement } from 'react';
 
-import { ToBeContinuedCard } from '../../../components/CustomEndingCard/ToBeContinuedCard';
-import { LoadingSpinner } from '../../../components/LoadingSpinner/LoadingSpinner';
-import { ProjectCard, type ProjectCardProps } from '../../../components/ProjectCard/ProjectCard';
-import { getFile, getUserRepos, type Repo } from '../../../utils/api/github.api';
+import { ToBeContinuedCard } from '#components/CustomEndingCard/ToBeContinuedCard.tsx';
+import { LoadingSpinner } from '#components/LoadingSpinner/LoadingSpinner.tsx';
+import { ProjectCard, type ProjectCardProps } from '#components/ProjectCard/ProjectCard.tsx';
+import { getFile, getUserRepos, type Repo } from '#utils/api/github.api.ts';
 
 import styles from './SectionProjects.module.scss';
 

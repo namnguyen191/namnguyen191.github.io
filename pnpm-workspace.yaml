@@ -5,27 +5,6 @@ packages:
   - angular-workspace
 
 allowBuilds:
-  '@carbon/colors': true
-  '@carbon/feature-flags': true
-  '@carbon/grid': true
-  '@carbon/icon-helpers': true
-  '@carbon/icons-react': true
-  '@carbon/layout': true
-  '@carbon/motion': true
-  '@carbon/react': true
-  '@carbon/styles': true
-  '@carbon/themes': true
-  '@carbon/type': true
-  '@carbon/utilities': true
-  '@ibm/plex': true
-  '@ibm/plex-mono': true
-  '@ibm/plex-sans': true
-  '@ibm/plex-sans-arabic': true
-  '@ibm/plex-sans-devanagari': true
-  '@ibm/plex-sans-hebrew': true
-  '@ibm/plex-sans-thai': true
-  '@ibm/plex-sans-thai-looped': true
-  '@ibm/plex-serif': true
   '@parcel/watcher': true
   '@swc/core': true
   esbuild: true
@@ -34,7 +13,6 @@ allowBuilds:
 
 catalog:
   '@changesets/cli': 3.0.3
-  '@faker-js/faker': 10.6.0
   '@types/lodash-es': 4.17.12
   '@types/chrome': 0.3.7
   husky: 9.1.7
@@ -87,7 +65,6 @@ catalogs:
     '@emotion/styled': 11.14.1
     '@mui/icons-material': 9.5.0
     '@mui/material': 9.5.0
-    '@tanstack/react-table': 9.3.1
     '@types/react': 19.3.0
     '@types/react-dom': 19.3.0
     '@vitejs/plugin-react-swc': 4.3.3
@@ -96,8 +73,6 @@ catalogs:
     oxc-transform-react: 0.156.0
     react: 19.3.1
     react-dom: 19.3.1
-  carbon-latest:
-    '@carbon/react': 1.120.0
   turbo-latest:
     '@turbo/gen': 2.11.10
     turbo: 2.11.10

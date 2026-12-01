@@ -4,4 +4,4 @@ export {
   type ColorStep,
   type PaletteColor,
   type Palette,
-} from './utils/palette-info.js';
+} from './palette-info.js';

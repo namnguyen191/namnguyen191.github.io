@@ -1,10 +1,9 @@
-// oxlint-disable import/no-relative-parent-imports
 import type { ReactElement } from 'react';
 
-import githubImgUrl from '../../../assets/github.svg';
-import gmailImgUrl from '../../../assets/gmail.svg';
-import linkedInImgUrl from '../../../assets/linkedin.svg';
-import { AnimatedLink } from '../../../components/AnimatedLink/AnimatedLink';
+import githubImgUrl from '#assets/github.svg';
+import gmailImgUrl from '#assets/gmail.svg';
+import linkedInImgUrl from '#assets/linkedin.svg';
+import { AnimatedLink } from '#components/AnimatedLink/AnimatedLink.tsx';
 
 import styles from './SectionInfo.module.scss';
 
