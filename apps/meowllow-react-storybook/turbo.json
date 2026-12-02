@@ -1,0 +1,21 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "dev": {
+      "dependsOn": ["^build"]
+    },
+    "build": {
+      "outputs": ["storybook-static/**"]
+    },
+    "test": {
+      // Names the folder of reference pictures (vite.config.ts), so a result from one environment
+      // is never reused in another.
+      "env": ["CI_ENV"]
+    },
+    "check-types": {
+      // TypeScript reads @meowllow/react's and @meowllow/core's types from their built `dist`.
+      "dependsOn": ["^build"]
+    }
+  }
+}

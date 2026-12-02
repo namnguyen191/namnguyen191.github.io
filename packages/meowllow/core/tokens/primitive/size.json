@@ -1,0 +1,66 @@
+{
+  "size": {
+    "$description": "How big an element's own box is (control heights, icons). Named by px, stored in rem.",
+    "$type": "dimension",
+    "4": {
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      }
+    },
+    "12": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      }
+    },
+    "16": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "20": {
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      }
+    },
+    "24": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "32": {
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      }
+    },
+    "40": {
+      "$value": {
+        "value": 2.5,
+        "unit": "rem"
+      }
+    },
+    "48": {
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      }
+    },
+    "64": {
+      "$value": {
+        "value": 4,
+        "unit": "rem"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "shape": {
+    "$description": "How boxes are drawn, shared by every component. Pick a radius step by element size.",
+    "$type": "dimension",
+    "radius": {
+      "sm": {
+        "$value": "{radius.8}",
+        "$description": "Corner radius of a small element (a small control)."
+      },
+      "md": {
+        "$value": "{radius.12}",
+        "$description": "Corner radius of a medium element (a medium control)."
+      },
+      "lg": {
+        "$value": "{radius.16}",
+        "$description": "Corner radius of a large element (a large control)."
+      }
+    },
+    "border-width": {
+      "$value": "{stroke.1}",
+      "$description": "Thickness of the edge of any bordered element."
+    }
+  }
+}

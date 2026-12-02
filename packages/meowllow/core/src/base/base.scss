@@ -1,0 +1,36 @@
+@use '../scss' as meowllow;
+
+@layer meowllow.base {
+  html {
+    font-family: meowllow.$font-family-sans;
+    color: meowllow.$text-body;
+    background: meowllow.$surface-page;
+  }
+
+  [data-meowllow-theme='light'] {
+    color-scheme: light;
+  }
+
+  [data-meowllow-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  // Descendants inherit the page's finished text colour, so a themed area sets its own.
+  [data-meowllow-theme='light'],
+  [data-meowllow-theme='dark'] {
+    color: meowllow.$text-body;
+    background: meowllow.$surface-page;
+  }
+
+  // The reset leaves these in the page font, and `pre` in the browser's smaller `monospace`.
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: meowllow.$font-family-mono;
+  }
+
+  :focus-visible {
+    @include meowllow.focus-ring;
+  }
+}

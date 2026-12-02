@@ -1,0 +1,62 @@
+{
+  "font-size": {
+    "$type": "dimension",
+    "$description": "Half steps (×1.155) up to the base, full steps (×4/3) above it, rounded to 0.025rem. Named by word, not by value: typography values are ratios and decimals, and only semantic tokens read them.",
+    "2xs": {
+      "$value": {
+        "value": 0.725,
+        "unit": "rem"
+      },
+      "$description": "11.6px. Captions and fine print only, never important text."
+    },
+    "xs": {
+      "$value": {
+        "value": 0.825,
+        "unit": "rem"
+      },
+      "$description": "13.2px."
+    },
+    "sm": {
+      "$value": {
+        "value": 0.95,
+        "unit": "rem"
+      },
+      "$description": "15.2px."
+    },
+    "md": {
+      "$value": {
+        "value": 1.1,
+        "unit": "rem"
+      },
+      "$description": "17.6px. The base size."
+    },
+    "lg": {
+      "$value": {
+        "value": 1.475,
+        "unit": "rem"
+      },
+      "$description": "23.6px."
+    },
+    "xl": {
+      "$value": {
+        "value": 1.95,
+        "unit": "rem"
+      },
+      "$description": "31.2px."
+    },
+    "2xl": {
+      "$value": {
+        "value": 2.6,
+        "unit": "rem"
+      },
+      "$description": "41.6px."
+    },
+    "3xl": {
+      "$value": {
+        "value": 3.475,
+        "unit": "rem"
+      },
+      "$description": "55.6px."
+    }
+  }
+}

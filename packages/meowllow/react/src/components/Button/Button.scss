@@ -1,0 +1,64 @@
+@use '@meowllow/core/scss' as meowllow;
+@use '@meowllow/core/scss/semantic/fill';
+@use '@meowllow/core/scss/semantic/text';
+@use '@meowllow/core/scss/semantic/control';
+@use '@meowllow/core/scss/semantic/shape';
+
+@layer meowllow.components {
+  .meowllow-button {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: center;
+    max-inline-size: 100%;
+    @include meowllow.transparent-border;
+    cursor: pointer;
+    // <button> does not inherit the page's font by default.
+    font-family: inherit;
+
+    &--sm {
+      min-height: control.$control-height-sm;
+      padding: control.$control-padding-block-sm control.$control-padding-inline-sm;
+      border-radius: shape.$shape-radius-sm;
+      @include meowllow.text-style('label-sm');
+    }
+
+    &--md {
+      min-height: control.$control-height-md;
+      padding: control.$control-padding-block-md control.$control-padding-inline-md;
+      border-radius: shape.$shape-radius-md;
+      @include meowllow.text-style('label-md');
+    }
+
+    &--lg {
+      min-height: control.$control-height-lg;
+      padding: control.$control-padding-block-lg control.$control-padding-inline-lg;
+      border-radius: shape.$shape-radius-lg;
+      @include meowllow.text-style('label-lg');
+    }
+
+    &--primary {
+      background-color: fill.$fill-primary;
+      color: text.$text-on-primary;
+
+      &:hover:not(:active, :disabled) {
+        background-color: fill.$fill-primary-hover;
+      }
+
+      &:active:not(:disabled) {
+        background-color: fill.$fill-primary-pressed;
+      }
+    }
+
+    &:focus-visible {
+      @include meowllow.focus-ring;
+    }
+
+    &:disabled {
+      background-color: fill.$fill-disabled;
+      color: text.$text-disabled;
+      cursor: not-allowed;
+    }
+  }
+}

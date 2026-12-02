@@ -1,0 +1,21 @@
+@use 'sass:map';
+@use 'sass:meta';
+@use '../generated/scss/semantic/typography';
+
+// The name is looked up in the generated tokens, so a typo fails the build instead of silently
+// emitting nothing.
+@mixin text-style($name) {
+  $tokens: meta.module-variables('typography');
+  @each $property in font-size, line-height, font-weight, letter-spacing {
+    $value: map.get($tokens, 'text-style-#{$name}-#{$property}');
+    @if $value == null {
+      @error "Unknown text style '#{$name}'. The styles are in tokens/semantic/typography.json.";
+    }
+    #{$property}: $value;
+  }
+  // Only some styles, such as overline, set it.
+  $text-transform: map.get($tokens, 'text-style-#{$name}-text-transform');
+  @if $text-transform != null {
+    text-transform: $text-transform;
+  }
+}

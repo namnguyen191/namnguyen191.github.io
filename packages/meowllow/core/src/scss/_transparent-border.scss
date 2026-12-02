@@ -1,0 +1,7 @@
+@use '../generated/scss/semantic/shape';
+
+// A transparent border keeps a component visible when forced-colors mode (Windows High Contrast)
+// removes backgrounds, and keeps its size equal if a variant later gets a visible edge.
+@mixin transparent-border {
+  border: shape.$shape-border-width solid transparent;
+}

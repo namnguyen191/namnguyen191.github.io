@@ -1,0 +1,7 @@
+@use '../generated/scss/semantic/border';
+@use '../generated/scss/semantic/focus';
+
+@mixin focus-ring {
+  outline: focus.$focus-ring-width solid border.$border-focus;
+  outline-offset: focus.$focus-ring-offset;
+}

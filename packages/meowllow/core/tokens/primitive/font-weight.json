@@ -1,0 +1,22 @@
+{
+  "font-weight": {
+    "$type": "fontWeight",
+    "light": {
+      "$value": 300,
+      "$description": "Large text only: at body size its stem is thinner than a 1px line."
+    },
+    "regular": {
+      "$value": 400
+    },
+    "medium": {
+      "$value": 500
+    },
+    "semibold": {
+      "$value": 600
+    },
+    "bold": {
+      "$value": 700,
+      "$description": "The heaviest weight Quicksand ships; higher values clamp to it."
+    }
+  }
+}

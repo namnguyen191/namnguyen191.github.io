@@ -1,0 +1,7 @@
+// CSS adds letter-spacing after the last letter too, which pushes the visible text off-centre by half the
+// tracking. Put this on the element that wraps only the text, not on a container: a negative margin on
+// a container would move the container.
+@mixin tracked-label($tracking) {
+  letter-spacing: $tracking;
+  margin-inline-end: calc(-1 * #{$tracking});
+}

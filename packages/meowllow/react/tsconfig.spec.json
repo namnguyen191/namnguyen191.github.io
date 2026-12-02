@@ -1,0 +1,4 @@
+{
+  "extends": "@repo/shared-configs/typescript/react_vitest_base",
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

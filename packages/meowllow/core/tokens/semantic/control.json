@@ -1,0 +1,48 @@
+{
+  "control": {
+    "$description": "Shared by buttons, inputs, selects and other controls that sit side by side, so they line up.",
+    "$type": "dimension",
+    "padding-block": {
+      "sm": {
+        "$value": "{spacing.4}",
+        "$description": "Space above and below the content of a small control."
+      },
+      "md": {
+        "$value": "{spacing.8}",
+        "$description": "Space above and below the content of a medium control."
+      },
+      "lg": {
+        "$value": "{spacing.12}",
+        "$description": "Space above and below the content of a large control."
+      }
+    },
+    "padding-inline": {
+      "sm": {
+        "$value": "{spacing.12}",
+        "$description": "Space before and after the content of a small control."
+      },
+      "md": {
+        "$value": "{spacing.16}",
+        "$description": "Space before and after the content of a medium control."
+      },
+      "lg": {
+        "$value": "{spacing.24}",
+        "$description": "Space before and after the content of a large control."
+      }
+    },
+    "height": {
+      "sm": {
+        "$value": "{size.32}",
+        "$description": "Height of a small control."
+      },
+      "md": {
+        "$value": "{size.40}",
+        "$description": "Height of a medium control."
+      },
+      "lg": {
+        "$value": "{size.48}",
+        "$description": "Height of a large control."
+      }
+    }
+  }
+}
